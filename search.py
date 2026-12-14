@@ -22,6 +22,12 @@ def search(folder, query):
                     chunks.append((f"{path.relative_to(folder)}#{index}", paragraph, counts))
     if not chunks:
         raise ValueError("No text paragraphs found")
+    return rank(chunks, query)
+
+
+def rank(chunks, query):
+    if not chunks:
+        return []
     size = len(chunks)
     df = Counter(term for _, _, counts in chunks for term in counts)
     average = sum(sum(c.values()) for _, _, c in chunks) / size
@@ -30,7 +36,7 @@ def search(folder, query):
     for source, paragraph, counts in chunks:
         norm = 1.2 * (0.25 + 0.75 * sum(counts.values()) / average)
         score = sum(math.log((size + 1) / (df[t] + 0.5)) * counts[t] * 2.2 /
-                    (counts[t] + norm) for t in terms if counts[t])
+                    (counts[t] + norm) for t in terms if counts.get(t))
         if score:
             results.append((score, source, paragraph))
     return sorted(results, reverse=True)

@@ -1,0 +1,92 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PaperMind · 文献检索</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#19362e;background:#f6f6f0;font:15px/1.7 system-ui}
+main{max-width:1000px;margin:auto;padding:4vw}header,form,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h1{font: bold 36px Georgia;margin-right:auto}button,input,select,.btn{font:inherit;border:1px solid #ced7cb;border-radius:8px;background:white;padding:9px 14px;max-width:100%;color:inherit}
+button,.btn{cursor:pointer}button:hover,.btn:hover{border-color:#147559}
+.primary{background:#16644f;color:white}#query{flex:1;min-width:200px}
+article{background:white;padding:22px;border:1px solid #dedfd7;margin:14px 0;border-radius:12px;overflow-wrap:anywhere}
+a{color:#16644f;font-weight:bold}nav{margin:14px 0}small,#status{color:#586e63}
+#answer{white-space:pre-wrap;background:#e4eee2;padding:16px}#answer:empty{display:none}
+</style><main><header><h1>PaperMind</h1><small>本地文献库</small>
+<label class="btn primary">＋ 导入论文<input hidden id="files" type="file" multiple accept=".pdf,.txt,.md"></label></header>
+<nav><select id="scope"></select><button id="remove">删除所选</button><button id="save" disabled>导出证据 Markdown</button></nav>
+<form id="form"><input id="query" required placeholder="输入关键词或问题"><button class="primary">检索原文</button></form>
+<details><summary>本机 Ollama 问答（可选）</summary><input id="model" placeholder="已安装的模型名"><small> 填写后同时生成回答，逐字核对引文。请自行核实推论。</small></details>
+<p id="status" role="status"></p><div id="answer"></div><section id="results"></section></main>
+<script>
+const el=id=>document.getElementById(id)
+let report='',version=0
+function reset(){
+  version++
+  el('results').replaceChildren()
+  el('answer').textContent=''
+  el('save').disabled=true
+}
+async function api(path,body){
+  const res=await fetch(path,body?{method:'POST',body}:{}), data=await res.json()
+  if(!res.ok) throw Error(data.error)
+  return data
+}
+async function refresh(){
+  const docs=await api('/docs')
+  el('scope').replaceChildren(new Option('全部文献 ('+docs.length+')',''),...docs.map(d=>new Option(d.name,d.id)))
+  el('status').textContent=docs.length?'选择文献或搜索整个库':'导入 PDF、Markdown 或 TXT 文件开始检索'
+  reset()
+}
+window.onunhandledrejection=e=>el('status').textContent=e.reason.message
+el('files').onchange=async e=>{
+  const messages=[]
+  for(const file of e.target.files){
+    el('status').textContent='正在导入 '+file.name
+    try{
+      const r=await api('/add/'+encodeURIComponent(file.name),file)
+      messages.push(file.name+(r.added?' 已导入 '+r.chunks+' 段':' 已存在'))
+    }catch(err){messages.push(file.name+' '+err.message)}
+  }
+  e.target.value=''
+  await refresh()
+  el('status').textContent=messages.join(' · ')
+}
+el('scope').onchange=reset
+el('remove').onclick=async()=>{
+  const id=el('scope').value
+  if(!id){el('status').textContent='请先选择一篇文献';return}
+  if(confirm('从本地库删除所选文件及索引？')){
+    await api('/remove',JSON.stringify({id}))
+    await refresh()
+  }
+}
+el('form').onsubmit=async e=>{
+  e.preventDefault()
+  reset()
+  const query=el('query').value, request=version
+  el('status').textContent='检索中…'
+  const r=await api('/search',JSON.stringify({query,scope:el('scope').value,model:el('model').value.trim()}))
+  if(request!==version)return
+  el('status').textContent=r.warning||(r.hits.length?'显示 '+r.hits.length+' 条证据':'没有匹配原文，请换用论文中的关键词')
+  if(r.items)el('answer').textContent=r.items.map(i=>i.answer+' ['+i.source+']\n“'+i.quote+'”').join('\n\n')||'未找到可核对的模型引文'
+  report='# '+query+'\n\n'+el('answer').textContent
+  r.hits.forEach((hit,index)=>{
+    const card=document.createElement('article'), link=document.createElement('a'), p=document.createElement('p')
+    link.href='/file/'+hit.id+'#page='+hit.page
+    link.target='_blank'
+    link.rel='noopener'
+    link.textContent='['+(index+1)+'] '+hit.name+' · 第 '+hit.page+' 页 · 段 '+hit.para
+    p.textContent=hit.text
+    card.append(link,p,'BM25 '+hit.score)
+    el('results').append(card)
+    report+='\n\n## '+link.textContent+'\n\n> '+hit.text
+  })
+  el('save').disabled=!r.hits.length
+}
+el('save').onclick=()=>{
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([report],{type:'text/markdown'}))
+  a.download='evidence.md'
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+refresh()
+</script></html>
