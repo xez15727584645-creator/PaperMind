@@ -3,6 +3,7 @@ import hashlib
 import os
 import tempfile
 from research import Workflow
+from sessions import Sessions
 from contextlib import contextmanager
 import json
 import re
@@ -158,8 +159,15 @@ class Handler(BaseHTTPRequestHandler):
             if self.path.startswith("/add/"):
                 return self.send(lib.add(Path(unquote(self.path[5:])).name, raw))
             data = json.loads(raw)
+            sessions = self.server.sessions
+            actions = {"/history": sessions.history, "/memory": sessions.remember,
+                       "/resume": sessions.resume, "/delete-report": sessions.delete}
+            if self.path in actions:
+                return self.send(actions[self.path](data))
             if self.path == "/research":
-                return self.send(Workflow(lib).run(data))
+                if data.get("short_qa"):
+                    return self.send(Workflow(lib).run(data))
+                return self.send(sessions.start(data))
             if self.path == "/demo":
                 with tempfile.TemporaryDirectory() as folder:
                     example = Library(Path(folder) / "demo.db")
@@ -188,6 +196,7 @@ def server(path=DB, port=8765):
     app = ThreadingHTTPServer(("127.0.0.1", port), Handler)
     app.host = f"127.0.0.1:{app.server_port}"
     app.library = Library(path)
+    app.sessions = Sessions(app.library)
     return app
 
 

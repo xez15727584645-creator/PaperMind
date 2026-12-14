@@ -146,30 +146,11 @@ class Workflow:
                                        ms=round((time.perf_counter() - start) * 1000, 2)))
 
     def run(self, data):
-        self.trace = []
-        query = data["query"].strip()
-        model = data.get("model", "").strip()
-        if not query or len(query) > 600:
-            raise ValueError("请输入 1–600 个字符的问题")
-        output = dict(query=query, warnings=[], claims=[], mode="本地原文", trace=self.trace)
-        queries = [query]
-        errors = (OSError, ValueError, KeyError, TypeError, IndexError)
-        short = data.get("short_qa") is True
-        if short and model != "local-gguf":
-            raise ValueError("短答模式需要 local-gguf")
-        if model and not short:
-            try:
-                plan = self.call("planner", {}, lambda: self.llm(model, "Planner",
-                    'Generate up to 3 keyword searches in the original language and English. {"queries":["..."]}', query))
-                if not isinstance(plan.get("queries"), list):
-                    raise ValueError("Invalid plan")
-                for term in plan["queries"][:3]:
-                    if isinstance(term, str) and re.search(r"[a-zA-Z0-9一-鿿]", term) and term not in queries:
-                        queries.append(term[:160])
-            except errors:
-                output["warnings"].append("规划模型不可用，已按原问题检索。")
-                model = ""
-        output["queries"] = queries
+        from workflow_graph import build, initial
+        return build(self).invoke(initial(data))["output"]
+
+    def retrieve(self, data, output, short):
+        query, queries = output["query"], output["queries"]
         retrieval = data.get("retrieval", "bm25")
         if short and retrieval == "rerank" and re.search(r"[一-鿿]", query):
             retrieval = "anchored"
@@ -190,13 +171,17 @@ class Workflow:
                              lambda: collect(self.library, queries, scope))
         output["retrieval"] = retrieval
         output["hits"] = hits
+
+    def tools(self, data, output):
+        from workflow_graph import EXPECTED
+        query, hits = output["query"], output["hits"]
         if not isinstance(data.get("records", []), list):
             raise ValueError("records 必须是文献对象数组")
         records = list(data.get("records", []))
         if data.get("online") is True:
             try:
                 records.extend(self.call("crossref", {"query": query}, lambda: crossref(query), retries=1))
-            except errors:
+            except EXPECTED:
                 output["warnings"].append("Crossref 请求失败，已保留本地结果。")
         seen = set()
         for hit in hits:
@@ -219,78 +204,39 @@ class Workflow:
                     lambda: experiment(runs, "compare_runs", pair))
         if data.get("signatures") is not None:
             output["weights"] = self.call("weightlens", {}, lambda: check_weights(data["signatures"]))
-        if short and hits:
-            from short_qa import extract_answer, grounded, verify_support
-            contexts = [hit["text"] for hit in hits[:2]]
-            try:
-                strict = data.get("strict_qa")
-                if strict is None:
-                    strict = (os.getenv("PAPERMIND_MODEL") == "q3.gguf"
-                              and not re.search(r"[一-鿿]", query))
-                if type(strict) is not bool:
-                    raise ValueError("strict_qa must be a boolean")
-                result = self.call("extract", {"strict": strict},
-                                   lambda: extract_answer(query, contexts, precise=strict))
-                if strict and grounded(result, contexts):
-                    approved = self.call("support", {}, lambda: verify_support(query, contexts, result))
-                    if not approved:
-                        result = {"source": 0, "answer": ""}
-            except errors:
-                output["warnings"].append("本地模型调用失败，请检查 llama-server 服务。")
-                output["markdown"] = report_md(output)
-                return output
-            output["mode"] = "证据短答 · 二次核验" if strict else "证据短答"
-            if grounded(result, contexts):
-                position = result["source"]
-                answer = result["answer"].strip()
-                passage = contexts[position - 1]
-                start = passage.index(answer)
-                quote = passage[max(0, start - 65):start + len(answer) + 65]
-                output["claims"] = [dict(source=position, claim=answer, quote=quote)]
-            else:
-                output["warnings"].append("证据不足或答案无法在所引段落定位，已拒答。")
-        elif model and hits:
-            try:
-                output["claims"] = self.synthesize(model, query, hits)
-                if output["claims"]:
-                    output["mode"] = "模型协作 · 逐字引文校验"
-                else:
-                    output["warnings"].append("没有通过复核的观点，仅展示原文。")
-            except errors:
-                output["warnings"].append("模型调用失败或格式错误，已回退到原文。")
-        output["markdown"] = report_md(output)
-        return output
 
-    def synthesize(self, model, query, hits):
-        evidence = {i: hit["text"] for i, hit in enumerate(hits, 1)}
-        schema = '{"items":[{"source":1,"quote":"exact substring","claim":"finding"}]}'
-        notes = self.call("reader", {}, lambda: self.llm(model, "Reader",
-            "Extract relevant evidence. Use the supplied source IDs, copy quotes verbatim. " + schema,
-            dict(question=query, evidence=evidence)))
-        valid = verified(notes.get("items"), hits)
-        if not valid:
-            return []
-        feedback = ""
-        for attempt in range(2):
-            draft = self.call("writer", {"round": attempt + 1}, lambda: self.llm(model, "Writer",
-                "Synthesize concise findings in the user's language. Keep exact quote and source. " + schema,
-                dict(question=query, notes=valid, feedback=feedback)))
-            pairs = {(n["source"], n["quote"]) for n in valid}
-            claims = [c for c in verified(draft.get("items"), hits) if (c["source"], c["quote"]) in pairs]
-            if not claims:
-                feedback = "Use the exact original quotes and IDs."
-                continue
-            review = self.call("reviewer", {"round": attempt + 1}, lambda: self.llm(model, "Reviewer",
-                'Approve only relevant claims entailed by their quotes. Return 1-based claim indices '
-                'and feedback as {"approved":[1],"feedback":"..."}.', dict(question=query, claims=claims)))
-            approved = review.get("approved")
-            if not isinstance(approved, list):
-                raise ValueError("Invalid verdict")
-            kept = [c for i, c in enumerate(claims, 1) if any(type(a) is int and a == i for a in approved)]
-            if kept:
-                return kept
-            feedback = str(review.get("feedback", ""))[:500]
-        return []
+    def short_answer(self, data, output):
+        from workflow_graph import EXPECTED
+        query, hits = output["query"], output["hits"]
+        from short_qa import extract_answer, grounded, verify_support
+        contexts = [hit["text"] for hit in hits[:2]]
+        try:
+            strict = data.get("strict_qa")
+            if strict is None:
+                strict = (os.getenv("PAPERMIND_MODEL") == "q3.gguf"
+                          and not re.search(r"[一-鿿]", query))
+            if type(strict) is not bool:
+                raise ValueError("strict_qa must be a boolean")
+            result = self.call("extract", {"strict": strict},
+                               lambda: extract_answer(query, contexts, precise=strict))
+            if strict and grounded(result, contexts):
+                approved = self.call("support", {}, lambda: verify_support(query, contexts, result))
+                if not approved:
+                    result = {"source": 0, "answer": ""}
+        except EXPECTED:
+            output["warnings"].append("本地模型调用失败，请检查 llama-server 服务。")
+            output["markdown"] = report_md(output)
+            return output
+        output["mode"] = "证据短答 · 二次核验" if strict else "证据短答"
+        if grounded(result, contexts):
+            position = result["source"]
+            answer = result["answer"].strip()
+            passage = contexts[position - 1]
+            start = passage.index(answer)
+            quote = passage[max(0, start - 65):start + len(answer) + 65]
+            output["claims"] = [dict(source=position, claim=answer, quote=quote)]
+        else:
+            output["warnings"].append("证据不足或答案无法在所引段落定位，已拒答。")
 
 
 if __name__ == "__main__":

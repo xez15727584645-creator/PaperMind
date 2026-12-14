@@ -4,9 +4,15 @@
 
 从本地论文查找证据，检查跨来源记录，按预算对比模型实验，生成可追溯的 Markdown 报告。支持中文和英文，在浏览器或命令行运行。
 
-**Local-first research assistant** with a bounded four-role Ollama workflow, citation checks, a stdio MCP experiment service and replayable trace assertions.
+**Local-first research assistant** with a resumable four-role LangGraph workflow, citation checks, a stdio MCP experiment service and replayable trace assertions.
 
-![PaperMind browser demo on synthetic data](docs/workbench.png)
+## LangGraph 动态编排、长期记忆与断点恢复
+
+[使用说明、流程图与故障恢复测试](docs/SESSIONS.md)
+
+运行 start-local.ps1，导入 demo/notes.md，模型填写 local-gguf。输入研究项目名并保存偏好，勾选检索后暂停，生成报告。刷新或重启后，在相同项目和文献范围的任务历史中继续。当前步骤、工具耗时与使用的记忆条数会显示在工作台中。
+
+![LangGraph 真实模型工作台](docs/graph.png)
 
 ## Qwen3 与中文科研问答
 
@@ -57,7 +63,7 @@
 2. 可选展开「模型与检索来源」，填写已在本机运行的 Ollama 模型名。模型需要支持 JSON 输出。可先运行 ollama list 查看名称，再用「生成研究报告」。不填写模型时，系统仅输出检索到的证据、元数据及计算结果。「仅检索」跳过模型及外部查询。
 3. 可选勾选 Crossref。仅将原问题发送给 Crossref，返回最多五条候选记录。外部标题与 DOI 只用于来源审计，观点必须关联到本地原文。
 4. 可选在「实验筛选与来源审计」中导入 [示例指标](demo/runs.json)，以 accuracy 最大、latency_ms ≤ 20 为约束，基线填 base。文献 JSON 对应 [任务示例](demo/task.json) 中的 records 数组。权重输入示例为 {"target":{"x":[2]},"checkpoint":{"module.x":[2]}}，仅传张量形状。
-5. 点击生成。对照引文复查结论，检查审计冲突和工具调用记录。SQLite 文件保存在用户目录 .papermind/library.db。文档删除会移除原文件副本及其索引。
+5. 点击生成。对照引文复查结论，检查审计冲突和工具调用记录。SQLite 文件保存在用户目录 .papermind/library.db。删除文献会移除文献库中的原文件副本及索引，既有报告的证据快照可在任务历史中单独删除。
 
 ## Agent 协作与边界
 
@@ -78,8 +84,8 @@ flowchart TD
 ```
 
 - Planner 最多补充三条查询，检索保留原问题。各路结果按倒数排名融合，最多提供八段原文。片段按文件、物理页、段落和偏移去重。
-- Reader 选择证据。Writer 只能使用通过逐字校验的引文与来源编号。Reviewer 接受或拒绝观点，全部拒绝时允许一次改写。四个角色分别调用同一个本地模型，使用独立指令和上下文。编排顺序由 Python 固定，工具参数来自用户设置。
-- 无命中时不生成观点。Ollama 不可用或返回异常时回退到本地原文。引文匹配只能证明原文存在，语义支持仍需复核。Crossref 失败重试一次，随后继续本地流程。
+- Reader 选择证据。Writer 只能使用通过逐字校验的引文与来源编号。Reviewer 接受或拒绝观点，全部拒绝时允许一次改写。四个角色分别调用同一个本地模型，使用独立指令和上下文。LangGraph 根据证据、引文校验和审查反馈动态路由，工具参数来自用户设置。
+- 无命中时不生成观点。持久化报告在模型调用失败时可从检查点重试。引文匹配只能证明原文存在，语义支持仍需复核。Crossref 失败重试一次，随后继续本地流程。
 - SQLite 缓存分段词频，每次查询扫描选定语料，适合个人论文库。OCR、跨会话对话记忆和大规模向量索引不在当前版本范围内。
 
 ## CLI 与评测

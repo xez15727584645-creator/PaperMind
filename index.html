@@ -16,12 +16,24 @@ nav{margin:12px 0}details{margin:14px 0}small,#status{color:#52677a}a{color:#126
 article{overflow-wrap:anywhere}article a{font-weight:600}pre{font-size:13px}
 .grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:20px}
 @media(max-width:760px){.grid{grid-template-columns:1fr}}
+.job{padding:12px 0;border-top:1px solid #dee5eb;overflow-wrap:anywhere}
+.job small,.job strong{display:block;margin-bottom:6px}.job button{font-size:13px;margin-right:8px}
+#jobs{max-height:380px;overflow:auto}#memories{font-size:14px;overflow-wrap:anywhere}
+#workspace .row{margin:10px 0}#project{flex:1}#steps{overflow-wrap:anywhere}
 </style>
 <main><header><strong>PaperMind <span style="color:#126b60">Research Agent</span></strong>
 <button id="demo">用示例试跑</button><label class="btn primary">导入文献<input hidden id="files" type="file" multiple accept=".pdf,.txt,.md"></label></header>
 <h1>研究工作台</h1>
 <div class="grid"><div><div class="panel">
 <nav><select id="scope" aria-label="文献范围"></select><button id="remove">移除文献</button></nav>
+<details id="workspace" open><summary>项目与长期记忆</summary>
+<div class="row"><input id="project" list="projects" aria-label="研究项目" value="默认项目" maxlength="80"><datalist id="projects"></datalist>
+<label><input type="checkbox" id="memory" checked> 读写项目记忆</label></div>
+<small>按项目和文献范围隔离。偏好与最近三条审核摘要仅供模型规划使用。</small>
+<textarea id="preference" rows="2" maxlength="800" placeholder="研究偏好，例如：优先查找跨城市实验和失效案例"></textarea>
+<div class="row"><button id="saveNote">保存偏好</button><button id="clearMemory">清除记忆</button></div>
+<div id="memories"></div></details>
+<label><input id="pause" type="checkbox"> 生成报告时，在检索和工具检查后暂停</label>
 <form id="form"><textarea required rows="3" id="query" maxlength="600" placeholder="输入研究问题，或直接输入英文关键词"></textarea>
 <div class="row"><button id="submit" class="primary">生成研究报告</button><button type="submit" value="short">证据短答</button><button type="submit" value="search">仅检索</button></div>
 </form>
@@ -37,7 +49,7 @@ article{overflow-wrap:anywhere}article a{font-weight:600}pre{font-size:13px}
 <label>上限 <input type="number" id="limit" value="20" step="any"></label><input id="baseline" placeholder="基线实验名（可选）"></p>
 <label>原始文献记录 JSON <input type="file" id="records" accept=".json"></label><p><label>权重形状对照 JSON <input type="file" id="signatures" accept=".json"></label></p></details>
 </div><p id="status" role="status"></p><div id="answer"></div><section id="results"></section></div>
-<aside><section class="panel"><h2>研究记录</h2>
+<aside><section class="panel"><div class="row"><h2>任务历史</h2><button id="reloadJobs">刷新</button></div><div id="jobs"></div></section><section class="panel"><h2>研究记录</h2>
 <div class="row"><button id="save" disabled>导出报告</button><button id="trace" disabled>下载轨迹</button></div>
 <div id="steps"><p>运行后可查看检索词、工具调用与耗时。</p></div></section>
 <section class="panel"><h2>核对结果</h2><div id="diagnostics">候选文献、元数据冲突及实验比较将在这里显示。</div></section></aside></div></main>
@@ -59,6 +71,7 @@ async function refresh(){
   el('scope').replaceChildren(new Option('全部文献 ('+docs.length+')',''),...docs.map(d=>new Option(d.name,d.id)))
   el('status').textContent=docs.length?'选择文献或搜索整个库':'导入 PDF、Markdown 或 TXT 文件开始检索'
   reset()
+  await loadHistory()
 }
 window.onunhandledrejection=e=>el('status').textContent=e.reason.message
 el('files').onchange=async e=>{
@@ -74,11 +87,81 @@ el('files').onchange=async e=>{
   await refresh()
   el('status').textContent=messages.join(' · ')
 }
-el('scope').onchange=reset
+function namespace(){
+  return {project:el('project').value.trim()||'默认项目',scope:el('scope').value}
+}
+let historyVersion=0
+async function loadHistory(){
+  const serial=++historyVersion
+  const owner=namespace()
+  const h=await api('/history',JSON.stringify(owner))
+  if(serial!==historyVersion)return
+  for(const option of Array.from(el('scope').options)){
+    if(option.dataset.archived && !h.archived.includes(option.value))option.remove()
+  }
+  for(const id of h.archived){
+    if(Array.from(el('scope').options).some(o=>o.value===id))continue
+    const option=new Option('已移除文献 · '+id.slice(0,10)+'（历史）',id)
+    option.dataset.archived='yes'
+    el('scope').append(option)
+  }
+  el('projects').replaceChildren(...h.projects.map(p=>new Option(p,p)))
+  el('preference').value=h.note
+  el('memories').replaceChildren()
+  for(const note of h.memory)show('memories',note)
+  el('jobs').replaceChildren()
+  if(!h.jobs.length)show('jobs','当前项目和文献范围还没有报告。')
+  for(const job of h.jobs){
+    const card=document.createElement('div')
+    card.className='job'
+    const title=document.createElement('strong')
+    title.textContent=job.question
+    const meta=document.createElement('small')
+    const label={pending:'待继续',paused:'已暂停',failed:'执行失败',done:'已完成'}
+    meta.textContent=label[job.status]+' · '+job.created+' UTC'
+    const open=document.createElement('button')
+    open.textContent=job.status==='done'?'查看报告':'继续执行'
+    const ref={...owner,id:job.id}
+    open.onclick=()=>run(false,false,false,ref)
+    const del=document.createElement('button')
+    del.textContent='删除'
+    del.onclick=async()=>{
+      if(!confirm('删除这份报告、对应检查点和记忆？'))return
+      await api('/delete-report',JSON.stringify(ref))
+      reset()
+      await loadHistory()
+      el('status').textContent='已删除任务'
+    }
+    card.append(title,meta,open,del)
+    el('jobs').append(card)
+  }
+}
+el('project').onchange=el('scope').onchange=e=>{
+  if(e.target.id==='project' && el('scope').selectedOptions[0]?.dataset.archived)el('scope').value=''
+  reset()
+  el('preference').value=''
+  el('memories').replaceChildren()
+  el('jobs').replaceChildren()
+  loadHistory()
+}
+el('saveNote').onclick=async()=>{
+  await api('/memory',JSON.stringify({...namespace(),note:el('preference').value}))
+  await loadHistory()
+  el('status').textContent='研究偏好已保存'
+}
+el('clearMemory').onclick=async()=>{
+  if(!confirm('清除当前项目和文献范围的偏好与历史摘要？已保存的任务仍保留各自的执行快照。'))return
+  await api('/memory',JSON.stringify({...namespace(),clear:true}))
+  await loadHistory()
+  el('status').textContent='已清除长期记忆'
+}
+el('reloadJobs').onclick=loadHistory
+
+
 el('remove').onclick=async()=>{
   const id=el('scope').value
-  if(!id){el('status').textContent='请先选择一篇文献';return}
-  if(confirm('从本地库删除所选文件及索引？')){
+  if(!id||el('scope').selectedOptions[0]?.dataset.archived){el('status').textContent='请先选择一篇文献';return}
+  if(confirm('从本地库删除文件和索引？历史报告保留原文快照，可在任务历史中单独删除。')){
     await api('/remove',JSON.stringify({id}))
     await refresh()
   }
@@ -92,15 +175,18 @@ async function readJSON(id){
   const file=el(id).files[0]
   return file?JSON.parse(await file.text()):undefined
 }
-async function run(demo,search,short=false){
+async function run(demo,search,short=false,resume=null){
   reset()
   const request=version
   const query=el('query').value
   el('status').textContent='处理中，请稍候…'
   let path='/demo',data={}
-  if(!demo){
+  if(resume){
+    path='/resume'
+    data=resume
+  }else if(!demo){
     path=search?'/search':'/research'
-    data={query,scope:el('scope').value}
+    data={query,...namespace(),pause:el('pause').checked,use_memory:el('memory').checked}
     if(!search){
       data.retrieval=el('retrieval').value
       data.model=el('model').value.trim()
@@ -118,12 +204,23 @@ async function run(demo,search,short=false){
       data.constraints={score:el('score').value,cost:el('cost').value,limit:Number(el('limit').value)}
     }
   }
-  const r=await api(path,JSON.stringify(data))
+  let r
+  try{
+    r=await api(path,JSON.stringify(data))
+  }finally{
+    if((path==='/research'||path==='/resume')&&request===version)await loadHistory()
+  }
   if(request!==version)return
-  if(demo)el('query').value=r.query
+  if(demo||resume)el('query').value=r.query
   el('status').textContent=(demo?'合成样例 · ':'')+(r.mode||'本地检索')+' · '+r.hits.length+' 条原文'
+  if(r.route)show('steps',r.route.join(' → '))
+  if(r.memory_count)show('steps','规划记忆 '+r.memory_count+' 条')
+  if(r.status==='paused'||r.status==='failed'){
+    const reason=r.status==='paused'?'已暂停':'执行失败 · '+r.detail
+    el('status').textContent=reason+'。在任务历史中继续，下一步 '+r.next_steps.join(', ')
+  }
   for(const warning of r.warnings||[])show('status',warning)
-  if(!r.hits.length)show('answer','没有匹配的本地原文。请换用论文中的关键词。')
+  if(!r.hits.length&&r.status!=='failed')show('answer','没有匹配的本地原文。请换用论文中的关键词。')
   for(const item of r.claims||[])show('answer',item.claim+' ['+item.source+']\n“'+item.quote+'”')
   report=r.markdown||'# '+query
   r.hits.forEach((hit,index)=>{
@@ -152,7 +249,7 @@ async function run(demo,search,short=false){
     pre.textContent=JSON.stringify({audit:r.audit,experiment:r.experiment,weights:r.weights},null,2)
     el('diagnostics').append(pre)
   }
-  el('save').disabled=false
+  el('save').disabled=['paused','failed'].includes(r.status)
   el('trace').disabled=!events.length
 }
 el('form').onsubmit=e=>{e.preventDefault();run(false,e.submitter?.value==='search',e.submitter?.value==='short')}
