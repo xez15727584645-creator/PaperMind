@@ -106,7 +106,7 @@ def check_weights(signatures):
 
 def report_md(result):
     lines = ["# " + result["query"], "", "模式 · " + result["mode"], "",
-             "## 审查通过的观点" if result["claims"] else "## 检索结果"]
+             "## 有引文的回答" if result["claims"] else "## 检索结果"]
     if not result["claims"]:
         lines.append("仅列出匹配原文，请自行判断相关性。" if result["hits"] else "未找到匹配的本地证据。")
     for item in result["claims"]:
@@ -153,7 +153,10 @@ class Workflow:
         output = dict(query=query, warnings=[], claims=[], mode="本地原文", trace=self.trace)
         queries = [query]
         errors = (OSError, ValueError, KeyError, TypeError, IndexError)
-        if model:
+        short = data.get("short_qa") is True
+        if short and model != "local-gguf":
+            raise ValueError("短答模式需要 local-gguf")
+        if model and not short:
             try:
                 plan = self.call("planner", {}, lambda: self.llm(model, "Planner",
                     'Generate up to 3 keyword searches in the original language and English. {"queries":["..."]}', query))
@@ -167,7 +170,7 @@ class Workflow:
                 model = ""
         output["queries"] = queries
         retrieval = data.get("retrieval", "bm25")
-        if retrieval not in ("bm25", "hybrid", "rerank"):
+        if retrieval not in ("bm25", "hybrid", "rerank", "cross"):
             raise ValueError("Unknown retrieval mode")
         scope = data.get("scope", "")
         hits = None
@@ -213,7 +216,26 @@ class Workflow:
                     lambda: experiment(runs, "compare_runs", pair))
         if data.get("signatures") is not None:
             output["weights"] = self.call("weightlens", {}, lambda: check_weights(data["signatures"]))
-        if model and hits:
+        if short and hits:
+            from short_qa import extract_answer, grounded
+            contexts = [hit["text"] for hit in hits[:2]]
+            try:
+                result = self.call("extract", {}, lambda: extract_answer(query, contexts))
+            except errors:
+                output["warnings"].append("本地模型调用失败，请检查 llama-server 服务。")
+                output["markdown"] = report_md(output)
+                return output
+            output["mode"] = "证据短答"
+            if grounded(result, contexts):
+                position = result["source"]
+                answer = result["answer"].strip()
+                passage = contexts[position - 1]
+                start = passage.index(answer)
+                quote = passage[max(0, start - 65):start + len(answer) + 65]
+                output["claims"] = [dict(source=position, claim=answer, quote=quote)]
+            else:
+                output["warnings"].append("证据不足或答案无法在所引段落定位，已拒答。")
+        elif model and hits:
             try:
                 output["claims"] = self.synthesize(model, query, hits)
                 if output["claims"]:

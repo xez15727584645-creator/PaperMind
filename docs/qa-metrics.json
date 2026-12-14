@@ -1,0 +1,190 @@
+{
+  "raw": {
+    "exact_match": {
+      "numerator": 29,
+      "denominator": 125,
+      "rate": 0.232
+    },
+    "token_f1": {
+      "numerator": 40.556651,
+      "denominator": 125,
+      "rate": 0.324453
+    },
+    "answerable_em": {
+      "numerator": 29,
+      "denominator": 75,
+      "rate": 0.386667
+    },
+    "coverage": {
+      "numerator": 125,
+      "denominator": 125,
+      "rate": 1.0
+    },
+    "answerable_coverage": {
+      "numerator": 75,
+      "denominator": 75,
+      "rate": 1.0
+    },
+    "citation_gold_passage": {
+      "numerator": 70,
+      "denominator": 125,
+      "rate": 0.56
+    },
+    "citation_and_exact_span": {
+      "numerator": 28,
+      "denominator": 125,
+      "rate": 0.224
+    },
+    "literal_in_citation": {
+      "numerator": 89,
+      "denominator": 125,
+      "rate": 0.712
+    },
+    "false_answer_on_unanswerable": {
+      "numerator": 50,
+      "denominator": 50,
+      "rate": 1.0
+    }
+  },
+  "gated": {
+    "exact_match": {
+      "numerator": 44,
+      "denominator": 125,
+      "rate": 0.352
+    },
+    "token_f1": {
+      "numerator": 52.847416,
+      "denominator": 125,
+      "rate": 0.422779
+    },
+    "answerable_em": {
+      "numerator": 28,
+      "denominator": 75,
+      "rate": 0.373333
+    },
+    "coverage": {
+      "numerator": 89,
+      "denominator": 125,
+      "rate": 0.712
+    },
+    "answerable_coverage": {
+      "numerator": 55,
+      "denominator": 75,
+      "rate": 0.733333
+    },
+    "citation_gold_passage": {
+      "numerator": 54,
+      "denominator": 89,
+      "rate": 0.606742
+    },
+    "citation_and_exact_span": {
+      "numerator": 28,
+      "denominator": 89,
+      "rate": 0.314607
+    },
+    "literal_in_citation": {
+      "numerator": 89,
+      "denominator": 89,
+      "rate": 1.0
+    },
+    "false_answer_on_unanswerable": {
+      "numerator": 34,
+      "denominator": 50,
+      "rate": 0.68
+    }
+  },
+  "exploratory": {
+    "exact_match": {
+      "numerator": 54,
+      "denominator": 125,
+      "rate": 0.432
+    },
+    "token_f1": {
+      "numerator": 60.119577,
+      "denominator": 125,
+      "rate": 0.480957
+    },
+    "answerable_em": {
+      "numerator": 17,
+      "denominator": 75,
+      "rate": 0.226667
+    },
+    "coverage": {
+      "numerator": 44,
+      "denominator": 125,
+      "rate": 0.352
+    },
+    "answerable_coverage": {
+      "numerator": 31,
+      "denominator": 75,
+      "rate": 0.413333
+    },
+    "citation_gold_passage": {
+      "numerator": 30,
+      "denominator": 44,
+      "rate": 0.681818
+    },
+    "citation_and_exact_span": {
+      "numerator": 17,
+      "denominator": 44,
+      "rate": 0.386364
+    },
+    "literal_in_citation": {
+      "numerator": 44,
+      "denominator": 44,
+      "rate": 1.0
+    },
+    "false_answer_on_unanswerable": {
+      "numerator": 13,
+      "denominator": 50,
+      "rate": 0.26
+    }
+  },
+  "evidence_first": {
+    "exact_match": {
+      "numerator": 62,
+      "denominator": 125,
+      "rate": 0.496
+    },
+    "token_f1": {
+      "numerator": 66.791148,
+      "denominator": 125,
+      "rate": 0.534329
+    },
+    "answerable_em": {
+      "numerator": 26,
+      "denominator": 75,
+      "rate": 0.346667
+    },
+    "coverage": {
+      "numerator": 56,
+      "denominator": 125,
+      "rate": 0.448
+    },
+    "answerable_coverage": {
+      "numerator": 42,
+      "denominator": 75,
+      "rate": 0.56
+    },
+    "citation_gold_passage": {
+      "numerator": 40,
+      "denominator": 56,
+      "rate": 0.714286
+    },
+    "citation_and_exact_span": {
+      "numerator": 26,
+      "denominator": 56,
+      "rate": 0.464286
+    },
+    "literal_in_citation": {
+      "numerator": 56,
+      "denominator": 56,
+      "rate": 1.0
+    },
+    "false_answer_on_unanswerable": {
+      "numerator": 14,
+      "denominator": 50,
+      "rate": 0.28
+    }
+  }
+}

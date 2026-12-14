@@ -19,6 +19,15 @@ class MetricsTests(unittest.TestCase):
         from neural import fuse
         self.assertEqual(fuse([["a", "b"], ["b", "c"]]), ["b", "a", "c"])
 
+    def test_blend(self):
+        from neural import blend
+        hybrid = list(range(12))
+        cross = [1, 0, *range(2, 12)]
+        self.assertEqual(blend(hybrid, cross, 0), hybrid)
+        self.assertEqual(blend(hybrid, cross, 1), cross)
+        self.assertEqual(blend(hybrid, cross, .5), hybrid)
+        self.assertEqual(blend([], [], .5), [])
+
     def test_relevance(self):
         from benchmark import metrics
         self.assertEqual(metrics(["a", "b"], {"a", "b"}), [1, 1, 1, 1])

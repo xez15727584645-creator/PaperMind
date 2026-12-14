@@ -15,7 +15,10 @@ def array(item, limit=3):
 STRING = {"type": "string"}
 INDEX = {"type": "integer", "minimum": 1}
 FINDINGS = obj(items=array(obj(source=INDEX, quote=STRING, claim=STRING)))
-SCHEMAS = {"Planner": obj(queries=array(STRING)), "Reader": FINDINGS, "Writer": FINDINGS,
+SCHEMAS = {
+    "Evidence": obj(source={"type": "integer", "minimum": 0, "maximum": 2}, answer=STRING),
+    "Extract": obj(answer=STRING, source={"type": "integer", "minimum": 0, "maximum": 2}),
+           "Planner": obj(queries=array(STRING)), "Reader": FINDINGS, "Writer": FINDINGS,
            "Reviewer": obj(approved=array(INDEX), feedback=STRING)}
 
 

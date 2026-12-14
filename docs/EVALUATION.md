@@ -1,5 +1,7 @@
 # PaperMind · Retrieval evaluation
 
+This page records the original cross-encoder baseline. See [QA and blend evaluation](QA.md) for the updated reranker.
+
 ## Protocol
 
 [BEIR SciFact](https://github.com/beir-cellar/beir) / [source archive](https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/scifact.zip). The official test relevance labels cover **300 English claims** against **5,183 scientific documents**. Each record uses title plus abstract. Query metadata is excluded. All positive test judgments are binary. No training, query expansion, generation or manual removal of failures. This is a retrieval benchmark; the UI additionally chunks uploaded files, merges multiple queries and shows at most eight passages.

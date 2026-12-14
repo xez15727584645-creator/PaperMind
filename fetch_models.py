@@ -41,6 +41,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--qwen", action="store_true")
     parser.add_argument("--scifact", action="store_true")
+    parser.add_argument("--squad", action="store_true")
     args = parser.parse_args()
     jobs = []
     for role, (repo, tokenizer_sha, graph_sha) in MODELS.items():
@@ -51,6 +52,9 @@ if __name__ == "__main__":
         jobs.append((Path("reports/models/qwen.gguf"),
                      "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf",
                      "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"))
+    if args.squad:
+        from qa_dataset import ARCHIVE, DIGEST
+        jobs.append((ARCHIVE, "https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v2.0.json", DIGEST))
     if args.scifact:
         jobs.append((Path("reports/scifact.zip"),
                      "https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/scifact.zip",

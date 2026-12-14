@@ -23,10 +23,10 @@ article{overflow-wrap:anywhere}article a{font-weight:600}pre{font-size:13px}
 <div class="grid"><div><div class="panel">
 <nav><select id="scope" aria-label="文献范围"></select><button id="remove">移除文献</button></nav>
 <form id="form"><textarea required rows="3" id="query" maxlength="600" placeholder="输入研究问题，或直接输入英文关键词"></textarea>
-<div class="row"><button id="submit" class="primary">生成研究报告</button><button type="submit" value="search">仅检索</button></div>
+<div class="row"><button id="submit" class="primary">生成研究报告</button><button type="submit" value="short">证据短答</button><button type="submit" value="search">仅检索</button></div>
 </form>
-<details><summary>模型与检索来源</summary>
-<label>报告检索策略 <select id="retrieval"><option value="bm25">BM25 关键词</option><option value="hybrid">混合检索 · BM25 + 向量</option><option value="rerank">混合检索 + 重排</option></select></label>
+<small>证据短答使用本地 Qwen 和融合重排，从前两段中提取答案。</small><details><summary>模型与检索来源</summary>
+<label>报告检索策略 <select id="retrieval"><option value="bm25">BM25 关键词</option><option value="hybrid">混合检索 · BM25 + 向量</option><option value="rerank">混合检索 + 融合重排</option><option value="cross">旧版交叉编码器重排</option></select></label>
 <p><input id="model" list="models" placeholder="local-gguf 或 Ollama 名称"><datalist id="models"><option value="local-gguf"></datalist> <small>留空时仅提取原文</small></p>
 <label><input type="checkbox" id="online"> 将问题发送到 Crossref 查找候选文献</label>
 </details>
@@ -91,7 +91,7 @@ async function readJSON(id){
   const file=el(id).files[0]
   return file?JSON.parse(await file.text()):undefined
 }
-async function run(demo,search){
+async function run(demo,search,short=false){
   reset()
   const request=version
   const query=el('query').value
@@ -103,6 +103,11 @@ async function run(demo,search){
     if(!search){
       data.retrieval=el('retrieval').value
       data.model=el('model').value.trim()
+      if(short){
+        data.short_qa=true
+        data.model='local-gguf'
+        data.retrieval='rerank'
+      }
       data.online=el('online').checked
       data.runs=await readJSON('runs')
       data.signatures=await readJSON('signatures')
@@ -148,7 +153,7 @@ async function run(demo,search){
   el('save').disabled=false
   el('trace').disabled=!events.length
 }
-el('form').onsubmit=e=>{e.preventDefault();run(false,e.submitter?.value==='search')}
+el('form').onsubmit=e=>{e.preventDefault();run(false,e.submitter?.value==='search',e.submitter?.value==='short')}
 el('demo').onclick=()=>run(true,false)
 function download(text,name){
   const a=document.createElement('a')

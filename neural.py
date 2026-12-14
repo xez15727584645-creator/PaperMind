@@ -98,8 +98,18 @@ def retrieve(library, queries, scope, strategy):
         dense = [chunks[i][0] for i in np.argsort(-(vectors @ vector), kind="stable")[:50]]
         rankings.extend([lexical, dense])
     candidates = fuse(rankings)
-    if strategy == "rerank":
-        candidates = rerank(queries[0], candidates, texts.get)
+    if strategy in ("rerank", "cross"):
+        cross = rerank(queries[0], candidates, texts.get)
+        candidates = blend(candidates, cross, .5) if strategy == "rerank" else cross
     return [dict(id=i, name=n, page=p, para=a, offset=o, text=texts[i,n,p,a,o],
                  method="排名", score=position)
             for position, (i,n,p,a,o) in enumerate(candidates[:8], 1)]
+
+
+def blend(hybrid, cross, weight, limit=10):
+    """Fuse within the shared shortlist, preserving the hybrid tail."""
+    head = hybrid[:limit]
+    positions = {key: i for i, key in enumerate(cross[:limit], 1)}
+    scores = {key: (1 - weight) / (10 + i) + weight / (10 + positions[key])
+              for i, key in enumerate(head, 1)}
+    return sorted(head, key=scores.get, reverse=True) + hybrid[limit:]
