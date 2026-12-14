@@ -26,7 +26,8 @@ article{overflow-wrap:anywhere}article a{font-weight:600}pre{font-size:13px}
 <div class="row"><button id="submit" class="primary">生成研究报告</button><button type="submit" value="search">仅检索</button></div>
 </form>
 <details><summary>模型与检索来源</summary>
-<p><input id="model" placeholder="本机 Ollama 模型名"> <small>留空时仅提取原文</small></p>
+<label>报告检索策略 <select id="retrieval"><option value="bm25">BM25 关键词</option><option value="hybrid">混合检索 · BM25 + 向量</option><option value="rerank">混合检索 + 重排</option></select></label>
+<p><input id="model" list="models" placeholder="local-gguf 或 Ollama 名称"><datalist id="models"><option value="local-gguf"></datalist> <small>留空时仅提取原文</small></p>
 <label><input type="checkbox" id="online"> 将问题发送到 Crossref 查找候选文献</label>
 </details>
 <details><summary>实验筛选与来源审计</summary>
@@ -100,6 +101,7 @@ async function run(demo,search){
     path=search?'/search':'/research'
     data={query,scope:el('scope').value}
     if(!search){
+      data.retrieval=el('retrieval').value
       data.model=el('model').value.trim()
       data.online=el('online').checked
       data.runs=await readJSON('runs')
@@ -127,10 +129,11 @@ async function run(demo,search){
     link.textContent='['+(index+1)+'] '+hit.name+' · 第 '+hit.page+' 页 · 段 '+hit.para
     const p=document.createElement('p')
     p.textContent=hit.text
-    card.append(link,p,'BM25 '+hit.score)
+    card.append(link,p,(hit.method||'BM25')+' '+hit.score)
     el('results').append(card)
     if(!r.markdown)report+='\n\n## '+link.textContent+'\n\n> '+hit.text
   })
+  if(r.retrieval)show('steps','实际策略 · '+r.retrieval)
   if(r.queries)show('steps','检索词 · '+r.queries.join(' / '))
   events=r.trace||[]
   for(const e of events)show('steps',e.tool+' · '+e.status+' · '+e.ms+' ms')

@@ -1,5 +1,6 @@
 from pathlib import Path
 import hashlib
+import os
 import tempfile
 from research import Workflow
 from contextlib import contextmanager
@@ -14,7 +15,7 @@ from urllib.parse import unquote, urlsplit
 from search import tokens, rank
 
 ROOT = Path(__file__).resolve().parent
-DB = Path.home() / ".papermind" / "library.db"
+DB = Path(os.environ.get("PAPERMIND_DB", Path.home() / ".papermind" / "library.db"))
 LIMIT = 32 * 1024 * 1024
 
 
@@ -76,14 +77,17 @@ class Library:
                                ((ident, *row) for row in rows))
         return {"id": ident, "added": bool(added), "chunks": len(rows)}
 
-    def find(self, query, scope=""):
-        if not tokens(query):
-            raise ValueError("请输入中英文关键词")
+    def chunks(self, scope=""):
         with self.connect() as db:
             rows = db.execute("""SELECT id,name,page,para,pos,text,counts
                 FROM chunks JOIN docs ON docs.id=chunks.doc
-                WHERE ?='' OR doc=?""", (scope, scope))
-            chunks = [((i, n, p, a, o), t, json.loads(c)) for i,n,p,a,o,t,c in rows]
+                WHERE ?='' OR doc=? ORDER BY doc,page,para,pos""", (scope, scope))
+            return [((i, n, p, a, o), t, json.loads(c)) for i,n,p,a,o,t,c in rows]
+
+    def find(self, query, scope=""):
+        if not tokens(query):
+            raise ValueError("请输入中英文关键词")
+        chunks = self.chunks(scope)
         return [dict(id=i, name=n, page=p, para=a, offset=o, text=t, score=round(s, 3))
                 for s,(i,n,p,a,o),t in rank(chunks, query)[:10]]
 

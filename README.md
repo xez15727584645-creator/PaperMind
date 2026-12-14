@@ -8,7 +8,25 @@
 
 ![PaperMind browser demo on synthetic data](docs/workbench.png)
 
-## 两分钟试跑
+## 本地大模型与神经检索
+
+![中文真实模型运行截图](docs/live.png)
+
+**Windows x64 快速启动** · Python 3.12、curl 和 PowerShell。首次需要下载约 1.2 GB 的公开模型和本机推理引擎，下载脚本核验 SHA-256。在仓库目录运行：
+
+    .\start-local.ps1
+
+打开 http://127.0.0.1:8765 ，导入 demo/notes.md，展开「模型与检索来源」，在模型栏输入 **local-gguf**，检索选 **混合检索**，输入“什么是终点误差 FDE？”并点击“生成研究报告”。检查右侧的 planner、reader、writer、reviewer 和实际检索策略。首次检索时自动计算向量，之后读取 SQLite 缓存。删除文献同步清除其向量。“用示例试跑”仍为免模型的独立演示。
+
+- [Qwen2.5-1.5B-Instruct GGUF](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF) 通过 llama.cpp 在 127.0.0.1:18765 提供推理。模型名填其他值则使用本机 Ollama。两个接口都只请求本机，Crossref 仍需显式选中。
+- 通用手动路径：安装 requirements-neural.txt，执行 python fetch_models.py --qwen，使用 [llama.cpp](https://github.com/ggml-org/llama.cpp/releases/tag/b13171) 的 llama-server -m reports/models/qwen.gguf --host 127.0.0.1 --port 18765 -c 8192 -np 1，另开终端运行 python app.py。
+- 只需要向量及重排时，执行 python fetch_models.py 即可。网页默认保留 BM25，选择 hybrid 或 rerank 后才启用神经检索。向量近邻可能包含无关条目，注意核对原文。英语模型对纯中文问题的适用性有限。
+- 在已启动 llama-server 的环境执行 python research.py demo/live-task.json demo reports/live-run，结果应包含四个成功角色和非空 claims。设置 PAPERMIND_LIVE=1 后运行测试会强制检查这条真实链路。
+
+**真实评测** · BEIR SciFact 官方测试集 300 条查询、5,183 篇文档。混合检索相对原版 BM25 的 Recall@10 从 78.76% 提至 83.39%，nDCG@10 从 0.6605 提至 0.6957。开启重排后 nDCG@10 为 0.6911，故保留为选项。[评测方法、逐题排名与复现步骤](docs/EVALUATION.md)
+
+
+## 两分钟试跑（纯离线关键词模式）
 
 使用 Python 3.10+，在仓库根目录运行：
 
@@ -30,7 +48,7 @@
 ```mermaid
 flowchart TD
   Q[Question] --> P[Planner]
-  P --> S[BM25 + reciprocal rank fusion]
+  P --> S[BM25 + MiniLM + RRF + optional reranking]
   S --> R[Reader]
   S --> A[DOI audit]
   R --> G[Exact quote check]
@@ -60,4 +78,4 @@ flowchart TD
     python evaluate.py
     python search.py demo 终点误差
 
-自动化测试覆盖 HTTP、PDF 页码、作用域、模型异常、拒绝与重写、引文过滤、远程重试、MCP 子进程和轨迹检查。模型测试使用固定响应，不代表真实模型的生成质量。五个检索样例用于回归检查。详见 [集成来源](SOURCES.md)。
+自动化测试覆盖 HTTP、PDF 页码、作用域、模型异常、拒绝与重写、引文过滤、远程重试、MCP 子进程和轨迹检查。默认测试使用固定响应，另提供真实模型集成测试。五个检索样例用于回归检查。详见 [集成来源](SOURCES.md)。

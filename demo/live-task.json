@@ -1,0 +1,5 @@
+{
+  "query": "What does FDE measure?",
+  "model": "local-gguf",
+  "retrieval": "rerank"
+}
