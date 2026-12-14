@@ -39,6 +39,7 @@ def fetch(job):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
+    parser.add_argument("--qwen3", action="store_true")
     parser.add_argument("--qwen", action="store_true")
     parser.add_argument("--scifact", action="store_true")
     parser.add_argument("--squad", action="store_true")
@@ -48,6 +49,11 @@ if __name__ == "__main__":
         folder = Path("reports/models") / role
         for name, sha in [("tokenizer.json", tokenizer_sha), ("onnx/model_quantized.onnx", graph_sha)]:
             jobs.append((folder / Path(name).name, f"https://huggingface.co/{repo}/{name}", sha))
+    if args.qwen3:
+        jobs.append((Path("reports/models/q3.gguf"),
+                     "https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/"
+                     "a06e946bb6b655725eafa393f4a9745d460374c9/Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+                     "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597"))
     if args.qwen:
         jobs.append((Path("reports/models/qwen.gguf"),
                      "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf",

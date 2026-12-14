@@ -8,26 +8,34 @@
 
 ![PaperMind browser demo on synthetic data](docs/workbench.png)
 
-## 证据短答与可复核评测
+## Qwen3 与中文科研问答
+
+[本轮完整对照](docs/BILINGUAL.md) · [中文交通论文问答集](docs/traffic-qa-zh.json) · [逐题模型输出](docs/paired-outputs.json)
+
+默认启动 Qwen3-4B-Instruct-2507。中文短答优先保留 BM25 首位证据，英文短答自动核验候选答案。原模型可用 .\start-local.ps1 -SmallModel 启动。网页可手动切换核验策略。
+
+在自建中文论文事实卡 60 题中，固定检索及提示后换模型，严格答对或正确拒答从 37 题升至 48 题；加入中文检索调整后为 56 题，无答案误答 1/20。英文 SQuAD 子集新配置答对或正确拒答 77/125，无答案误答 10/50。中文题由 AI 整理，未独立复标，策略选择参考了评测结果。
+
+## 上一版证据短答与可复核评测
 
 启动本地模型后导入文献，输入一个能用原文短语回答的问题，点击 **证据短答**。系统用 BM25 和向量检索召回候选，综合混合检索和交叉编码器的名次，从前两段中选择来源。无有效编号或原文中找不到答案时会拒答。该模式固定使用 local-gguf；原有四角色研究报告仍可单独使用。
 
 [问答评测与重排对照](docs/QA.md) · [逐题结果](docs/qa-decisions.json) · [复核脚本](qa_replay.py)
 
-从 SQuAD 2.0 开发集按文章划分，有 125 道英文留出题。当前短答模式严格匹配 62/125，实际作答 56/125，作答中来源段落正确 40/56。50 道无答案题中误答 14/50。这是探索性短答评测，四角色长报告需要单独评估。
+从 SQuAD 2.0 开发集按文章划分，有 125 道英文留出题。上一版短答模式严格匹配 62/125，实际作答 56/125，作答中来源段落正确 40/56。50 道无答案题中误答 14/50。这是探索性短答评测，四角色长报告需要单独评估。
 
 ## 本地大模型与神经检索
 
 ![中文真实模型运行截图](docs/live.png)
 
-**Windows x64 快速启动** · Python 3.12、curl 和 PowerShell。首次需要下载约 1.2 GB 的公开模型和本机推理引擎，下载脚本核验 SHA-256。在仓库目录运行：
+**Windows x64 快速启动** · Python 3.12、curl 和 PowerShell。首次需要下载约 2.6 GB 的公开模型和本机推理引擎，下载脚本核验 SHA-256。在仓库目录运行：
 
     .\start-local.ps1
 
 打开 http://127.0.0.1:8765 ，导入 demo/notes.md，展开「模型与检索来源」，在模型栏输入 **local-gguf**，检索选 **混合检索**，输入“什么是终点误差 FDE？”并点击“生成研究报告”。检查右侧的 planner、reader、writer、reviewer 和实际检索策略。首次检索时自动计算向量，之后读取 SQLite 缓存。删除文献同步清除其向量。“用示例试跑”仍为免模型的独立演示。
 
-- [Qwen2.5-1.5B-Instruct GGUF](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF) 通过 llama.cpp 在 127.0.0.1:18765 提供推理。模型名填其他值则使用本机 Ollama。两个接口都只请求本机，Crossref 仍需显式选中。
-- 通用手动路径：安装 requirements-neural.txt，执行 python fetch_models.py --qwen，使用 [llama.cpp](https://github.com/ggml-org/llama.cpp/releases/tag/b13171) 的 llama-server -m reports/models/qwen.gguf --host 127.0.0.1 --port 18765 -c 8192 -np 1，另开终端运行 python app.py。
+- [可选 Qwen2.5-1.5B-Instruct GGUF](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF) 通过 llama.cpp 在 127.0.0.1:18765 提供推理。模型名填其他值则使用本机 Ollama。两个接口都只请求本机，Crossref 仍需显式选中。
+- 通用手动路径：安装 requirements-neural.txt，执行 python fetch_models.py --qwen3，使用 [llama.cpp](https://github.com/ggml-org/llama.cpp/releases/tag/b13171) 的 llama-server -m reports/models/q3.gguf --host 127.0.0.1 --port 18765 -c 8192 -np 1，另开终端运行 python app.py。
 - 只需要向量及重排时，执行 python fetch_models.py 即可。网页默认保留 BM25，选择 hybrid 或 rerank 后才启用神经检索。向量近邻可能包含无关条目，注意核对原文。英语模型对纯中文问题的适用性有限。
 - 在已启动 llama-server 的环境执行 python research.py demo/live-task.json demo reports/live-run，结果应包含四个成功角色和非空 claims。设置 PAPERMIND_LIVE=1 后运行测试会强制检查这条真实链路。
 

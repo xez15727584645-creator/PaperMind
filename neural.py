@@ -98,9 +98,13 @@ def retrieve(library, queries, scope, strategy):
         dense = [chunks[i][0] for i in np.argsort(-(vectors @ vector), kind="stable")[:50]]
         rankings.extend([lexical, dense])
     candidates = fuse(rankings)
-    if strategy in ("rerank", "cross"):
+    if strategy in ("rerank", "cross", "anchored"):
         cross = rerank(queries[0], candidates, texts.get)
-        candidates = blend(candidates, cross, .5) if strategy == "rerank" else cross
+        candidates = blend(candidates, cross, .5) if strategy != "cross" else cross
+        if strategy == "anchored" and rankings[0]:
+            # Protect the strongest Chinese lexical match from English-only neural models.
+            first = rankings[0][0]
+            candidates = [first] + [key for key in candidates if key != first]
     return [dict(id=i, name=n, page=p, para=a, offset=o, text=texts[i,n,p,a,o],
                  method="排名", score=position)
             for position, (i,n,p,a,o) in enumerate(candidates[:8], 1)]

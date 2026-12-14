@@ -1,0 +1,4234 @@
+{
+ "dev": {
+  "small/evidence": {
+   "T01-1": {
+    "source": 2,
+    "answer": "间隙接受理论"
+   },
+   "T01-2": {
+    "source": 1,
+    "answer": "0.4527秒"
+   },
+   "T01-3": {
+    "source": 2,
+    "answer": "1.57%"
+   },
+   "T01-4": {
+    "source": 2,
+    "answer": "1.57%"
+   },
+   "T01-5": {
+    "source": 2,
+    "answer": "1.57%"
+   },
+   "T01-6": {
+    "source": 0,
+    "answer": ""
+   },
+   "T02-1": {
+    "source": 2,
+    "answer": "遗传算法"
+   },
+   "T02-2": {
+    "source": 1,
+    "answer": "35.4%"
+   },
+   "T02-3": {
+    "source": 2,
+    "answer": "0.1%"
+   },
+   "T02-4": {
+    "source": 2,
+    "answer": "81.3%"
+   },
+   "T02-5": {
+    "source": 0,
+    "answer": "35.4%"
+   },
+   "T02-6": {
+    "source": 2,
+    "answer": "0.1%"
+   }
+  },
+  "small/precise": {
+   "T01-1": {
+    "source": 1,
+    "answer": "间隙接受理论",
+    "verified": false
+   },
+   "T01-2": {
+    "source": 1,
+    "answer": "0.4527秒",
+    "verified": false
+   },
+   "T01-3": {
+    "source": 1,
+    "answer": "4.15%",
+    "verified": false
+   },
+   "T01-4": {
+    "source": 1,
+    "answer": "1.57%",
+    "verified": false
+   },
+   "T01-5": {
+    "source": 1,
+    "answer": "1.57%",
+    "verified": false
+   },
+   "T01-6": {
+    "source": 1,
+    "answer": "8位行人",
+    "verified": false
+   },
+   "T02-1": {
+    "source": 1,
+    "answer": "遗传算法",
+    "verified": false
+   },
+   "T02-2": {
+    "source": 1,
+    "answer": "35.4%",
+    "verified": false
+   },
+   "T02-3": {
+    "source": 1,
+    "answer": "0.1%",
+    "verified": false
+   },
+   "T02-4": {
+    "source": 1,
+    "answer": "35.4%",
+    "verified": false
+   },
+   "T02-5": {
+    "source": 1,
+    "answer": "8秒",
+    "verified": false
+   },
+   "T02-6": {
+    "source": 1,
+    "answer": "0.1%",
+    "verified": false
+   }
+  },
+  "large/evidence": {
+   "T01-1": {
+    "source": 1,
+    "answer": "间隙接受理论"
+   },
+   "T01-2": {
+    "source": 1,
+    "answer": "0.4527"
+   },
+   "T01-3": {
+    "source": 1,
+    "answer": "4.15%"
+   },
+   "T01-4": {
+    "source": 1,
+    "answer": "1.57%"
+   },
+   "T01-5": {
+    "source": 0,
+    "answer": ""
+   },
+   "T01-6": {
+    "source": 0,
+    "answer": ""
+   },
+   "T02-1": {
+    "source": 1,
+    "answer": "遗传算法"
+   },
+   "T02-2": {
+    "source": 1,
+    "answer": "35.4%"
+   },
+   "T02-3": {
+    "source": 1,
+    "answer": "0.1%"
+   },
+   "T02-4": {
+    "source": 1,
+    "answer": "81.3%"
+   },
+   "T02-5": {
+    "source": 0,
+    "answer": ""
+   },
+   "T02-6": {
+    "source": 1,
+    "answer": "0.1%"
+   }
+  },
+  "large/precise": {
+   "T01-1": {
+    "source": 1,
+    "answer": "间隙接受理论",
+    "verified": true
+   },
+   "T01-2": {
+    "source": 1,
+    "answer": "0.4527秒",
+    "verified": true
+   },
+   "T01-3": {
+    "source": 1,
+    "answer": "4.15%",
+    "verified": true
+   },
+   "T01-4": {
+    "source": 1,
+    "answer": "1.57%",
+    "verified": true
+   },
+   "T01-5": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "T01-6": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "T02-1": {
+    "source": 1,
+    "answer": "遗传算法",
+    "verified": true
+   },
+   "T02-2": {
+    "source": 1,
+    "answer": "35.4%",
+    "verified": true
+   },
+   "T02-3": {
+    "source": 1,
+    "answer": "0.1%",
+    "verified": true
+   },
+   "T02-4": {
+    "source": 1,
+    "answer": "81.3%",
+    "verified": true
+   },
+   "T02-5": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "T02-6": {
+    "source": 1,
+    "answer": "0.1%",
+    "verified": true
+   }
+  },
+  "large/anchor": {
+   "T01-1": {
+    "source": 1,
+    "answer": "间隙接受理论"
+   },
+   "T01-2": {
+    "source": 1,
+    "answer": "0.4527"
+   },
+   "T01-3": {
+    "source": 1,
+    "answer": "4.15%"
+   },
+   "T01-4": {
+    "source": 1,
+    "answer": "1.57%"
+   },
+   "T01-5": {
+    "source": 0,
+    "answer": ""
+   },
+   "T01-6": {
+    "source": 0,
+    "answer": ""
+   },
+   "T02-1": {
+    "source": 1,
+    "answer": "遗传算法"
+   },
+   "T02-2": {
+    "source": 1,
+    "answer": "35.4%"
+   },
+   "T02-3": {
+    "source": 1,
+    "answer": "0.1%"
+   },
+   "T02-4": {
+    "source": 1,
+    "answer": "81.3%"
+   },
+   "T02-5": {
+    "source": 0,
+    "answer": ""
+   },
+   "T02-6": {
+    "source": 1,
+    "answer": "0.1%"
+   }
+  },
+  "large/anchor-precise": {
+   "T01-1": {
+    "source": 1,
+    "answer": "间隙接受理论",
+    "verified": true
+   },
+   "T01-2": {
+    "source": 1,
+    "answer": "0.4527秒",
+    "verified": true
+   },
+   "T01-3": {
+    "source": 1,
+    "answer": "4.15%",
+    "verified": true
+   },
+   "T01-4": {
+    "source": 1,
+    "answer": "1.57%",
+    "verified": true
+   },
+   "T01-5": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "T01-6": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "T02-1": {
+    "source": 1,
+    "answer": "遗传算法",
+    "verified": true
+   },
+   "T02-2": {
+    "source": 1,
+    "answer": "35.4%",
+    "verified": true
+   },
+   "T02-3": {
+    "source": 1,
+    "answer": "0.1%",
+    "verified": true
+   },
+   "T02-4": {
+    "source": 1,
+    "answer": "81.3%",
+    "verified": true
+   },
+   "T02-5": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "T02-6": {
+    "source": 1,
+    "answer": "0.1%",
+    "verified": true
+   }
+  }
+ },
+ "eval": {
+  "small/evidence": {
+   "T03-1": {
+    "source": 1,
+    "answer": "704×576"
+   },
+   "T03-2": {
+    "source": 1,
+    "answer": "13至18帧/秒"
+   },
+   "T03-3": {
+    "source": 1,
+    "answer": "大于85%"
+   },
+   "T03-4": {
+    "source": 1,
+    "answer": "小于1%"
+   },
+   "T03-5": {
+    "source": 0,
+    "answer": "小于1%"
+   },
+   "T03-6": {
+    "source": 0,
+    "answer": ""
+   },
+   "T04-1": {
+    "source": 1,
+    "answer": "Cascade结构"
+   },
+   "T04-2": {
+    "source": 1,
+    "answer": "98.3%"
+   },
+   "T04-3": {
+    "source": 1,
+    "answer": "97.1%"
+   },
+   "T04-4": {
+    "source": 0,
+    "answer": ""
+   },
+   "T04-5": {
+    "source": 0,
+    "answer": ""
+   },
+   "T04-6": {
+    "source": 0,
+    "answer": "0.1秒"
+   },
+   "T05-1": {
+    "source": 0,
+    "answer": "无人机航拍视频"
+   },
+   "T05-2": {
+    "source": 1,
+    "answer": "97.99%"
+   },
+   "T05-3": {
+    "source": 1,
+    "answer": "94.12%"
+   },
+   "T05-4": {
+    "source": 1,
+    "answer": "3毫米"
+   },
+   "T05-5": {
+    "source": 1,
+    "answer": "3毫米"
+   },
+   "T05-6": {
+    "source": 0,
+    "answer": ""
+   },
+   "T06-1": {
+    "source": 1,
+    "answer": "无人机航拍视频"
+   },
+   "T06-2": {
+    "source": 1,
+    "answer": "0.1秒"
+   },
+   "T06-3": {
+    "source": 1,
+    "answer": "0.1米/像素"
+   },
+   "T06-4": {
+    "source": 2,
+    "answer": "四分位差法"
+   },
+   "T06-5": {
+    "source": 0,
+    "answer": "0.1米/像素"
+   },
+   "T06-6": {
+    "source": 0,
+    "answer": "0.1米/像素"
+   },
+   "T07-1": {
+    "source": 0,
+    "answer": "15分位数法与四分位差法"
+   },
+   "T07-2": {
+    "source": 0,
+    "answer": "神经网络"
+   },
+   "T07-3": {
+    "source": 0,
+    "answer": "99.64%"
+   },
+   "T07-4": {
+    "source": 2,
+    "answer": "97%"
+   },
+   "T07-5": {
+    "source": 0,
+    "answer": "2010"
+   },
+   "T07-6": {
+    "source": 2,
+    "answer": "97.99%"
+   },
+   "T08-1": {
+    "source": 1,
+    "answer": "Carsim"
+   },
+   "T08-2": {
+    "source": 0,
+    "answer": "0.1米/像素"
+   },
+   "T08-3": {
+    "source": 0,
+    "answer": ""
+   },
+   "T08-4": {
+    "source": 0,
+    "answer": ""
+   },
+   "T08-5": {
+    "source": 0,
+    "answer": "0.1米/像素"
+   },
+   "T08-6": {
+    "source": 0,
+    "answer": ""
+   },
+   "T09-1": {
+    "source": 1,
+    "answer": "Hadoop"
+   },
+   "T09-2": {
+    "source": 1,
+    "answer": "240"
+   },
+   "T09-3": {
+    "source": 1,
+    "answer": "102 MB"
+   },
+   "T09-4": {
+    "source": 0,
+    "answer": "平均绝对百分比误差"
+   },
+   "T09-5": {
+    "source": 0,
+    "answer": "240"
+   },
+   "T09-6": {
+    "source": 0,
+    "answer": "240"
+   },
+   "T10-1": {
+    "source": 1,
+    "answer": "神经网络"
+   },
+   "T10-2": {
+    "source": 0,
+    "answer": "1千米"
+   },
+   "T10-3": {
+    "source": 0,
+    "answer": "500米"
+   },
+   "T10-4": {
+    "source": 2,
+    "answer": "蚁群优化算法"
+   },
+   "T10-5": {
+    "source": 0,
+    "answer": "下降"
+   },
+   "T10-6": {
+    "source": 2,
+    "answer": "500"
+   },
+   "T11-1": {
+    "source": 1,
+    "answer": "试验"
+   },
+   "T11-2": {
+    "source": 2,
+    "answer": "无人机航拍视频"
+   },
+   "T11-3": {
+    "source": 2,
+    "answer": "驾驶绩效指标"
+   },
+   "T11-4": {
+    "source": 2,
+    "answer": "95.1%"
+   },
+   "T11-5": {
+    "source": 0,
+    "answer": "最多"
+   },
+   "T11-6": {
+    "source": 0,
+    "answer": "15分位数法与四分位差法"
+   },
+   "T12-1": {
+    "source": 2,
+    "answer": "5级"
+   },
+   "T12-2": {
+    "source": 1,
+    "answer": "99.64%"
+   },
+   "T12-3": {
+    "source": 2,
+    "answer": "6级"
+   },
+   "T12-4": {
+    "source": 2,
+    "answer": "95.1%"
+   },
+   "T12-5": {
+    "source": 0,
+    "answer": "99.64%"
+   },
+   "T12-6": {
+    "source": 0,
+    "answer": "95.1%"
+   }
+  },
+  "small/precise": {
+   "T03-1": {
+    "source": 1,
+    "answer": "704×576像素",
+    "verified": false
+   },
+   "T03-2": {
+    "source": 1,
+    "answer": "13至18帧/秒",
+    "verified": true
+   },
+   "T03-3": {
+    "source": 1,
+    "answer": "大于85%",
+    "verified": true
+   },
+   "T03-4": {
+    "source": 1,
+    "answer": "小于1%",
+    "verified": false
+   },
+   "T03-5": {
+    "source": 1,
+    "answer": "小于1%",
+    "verified": false
+   },
+   "T03-6": {
+    "source": 1,
+    "answer": "GPU型号未提及",
+    "verified": false
+   },
+   "T04-1": {
+    "source": 1,
+    "answer": "Cascade结构",
+    "verified": false
+   },
+   "T04-2": {
+    "source": 1,
+    "answer": "98.3%",
+    "verified": true
+   },
+   "T04-3": {
+    "source": 1,
+    "answer": "97.1%",
+    "verified": true
+   },
+   "T04-4": {
+    "source": 1,
+    "answer": "平均准确率为91.20%，平均召回率为97.99%，平均F值为94.12%",
+    "verified": false
+   },
+   "T04-5": {
+    "source": 1,
+    "answer": "99.64%",
+    "verified": false
+   },
+   "T04-6": {
+    "source": 1,
+    "answer": "8",
+    "verified": false
+   },
+   "T05-1": {
+    "source": 1,
+    "answer": "无人机航拍视频",
+    "verified": false
+   },
+   "T05-2": {
+    "source": 1,
+    "answer": "97.99%",
+    "verified": false
+   },
+   "T05-3": {
+    "source": 1,
+    "answer": "94.12%",
+    "verified": false
+   },
+   "T05-4": {
+    "source": 1,
+    "answer": "3毫米",
+    "verified": true
+   },
+   "T05-5": {
+    "source": 1,
+    "answer": "10厘米",
+    "verified": false
+   },
+   "T05-6": {
+    "source": 2,
+    "answer": "94.12%",
+    "verified": false
+   },
+   "T06-1": {
+    "source": 1,
+    "answer": "无人机航拍视频",
+    "verified": false
+   },
+   "T06-2": {
+    "source": 1,
+    "answer": "0.1秒",
+    "verified": true
+   },
+   "T06-3": {
+    "source": 1,
+    "answer": "0.1米/像素",
+    "verified": true
+   },
+   "T06-4": {
+    "source": 1,
+    "answer": "四分位差法",
+    "verified": false
+   },
+   "T06-5": {
+    "source": 1,
+    "answer": "8米",
+    "verified": false
+   },
+   "T06-6": {
+    "source": 1,
+    "answer": "货车占比为100%",
+    "verified": false
+   },
+   "T07-1": {
+    "source": 1,
+    "answer": "15分位数法与四分位差法",
+    "verified": false
+   },
+   "T07-2": {
+    "source": 1,
+    "answer": "神经网络",
+    "verified": false
+   },
+   "T07-3": {
+    "source": 1,
+    "answer": "99.64%",
+    "verified": false
+   },
+   "T07-4": {
+    "source": 1,
+    "answer": "97%",
+    "verified": false
+   },
+   "T07-5": {
+    "source": 1,
+    "answer": "5",
+    "verified": false
+   },
+   "T07-6": {
+    "source": 1,
+    "answer": "尚无实车试验",
+    "verified": false
+   },
+   "T08-1": {
+    "source": 1,
+    "answer": "Carsim和Simulink联合仿真",
+    "verified": false
+   },
+   "T08-2": {
+    "source": 1,
+    "answer": "8秒",
+    "verified": false
+   },
+   "T08-3": {
+    "source": 1,
+    "answer": "8",
+    "verified": false
+   },
+   "T08-4": {
+    "source": 1,
+    "answer": "8秒",
+    "verified": false
+   },
+   "T08-5": {
+    "source": 1,
+    "answer": "0.1米/像素",
+    "verified": false
+   },
+   "T08-6": {
+    "source": 1,
+    "answer": "1千米",
+    "verified": false
+   },
+   "T09-1": {
+    "source": 1,
+    "answer": "Hadoop环境",
+    "verified": false
+   },
+   "T09-2": {
+    "source": 1,
+    "answer": "240棵",
+    "verified": true
+   },
+   "T09-3": {
+    "source": 1,
+    "answer": "102 MB",
+    "verified": false
+   },
+   "T09-4": {
+    "source": 1,
+    "answer": "平均绝对百分比误差",
+    "verified": false
+   },
+   "T09-5": {
+    "source": 1,
+    "answer": "240棵",
+    "verified": false
+   },
+   "T09-6": {
+    "source": 1,
+    "answer": "240",
+    "verified": false
+   },
+   "T10-1": {
+    "source": 1,
+    "answer": "神经网络",
+    "verified": false
+   },
+   "T10-2": {
+    "source": 1,
+    "answer": "1千米",
+    "verified": false
+   },
+   "T10-3": {
+    "source": 1,
+    "answer": "500米",
+    "verified": false
+   },
+   "T10-4": {
+    "source": 1,
+    "answer": "蚁群优化算法",
+    "verified": false
+   },
+   "T10-5": {
+    "source": 1,
+    "answer": "500米",
+    "verified": false
+   },
+   "T10-6": {
+    "source": 1,
+    "answer": "500米",
+    "verified": false
+   },
+   "T11-1": {
+    "source": 1,
+    "answer": "试验",
+    "verified": false
+   },
+   "T11-2": {
+    "source": 1,
+    "answer": "视频录像",
+    "verified": false
+   },
+   "T11-3": {
+    "source": 1,
+    "answer": "融合指标",
+    "verified": false
+   },
+   "T11-4": {
+    "source": 1,
+    "answer": "驾驶绩效指标",
+    "verified": false
+   },
+   "T11-5": {
+    "source": 1,
+    "answer": "融合指标占比80%",
+    "verified": false
+   },
+   "T11-6": {
+    "source": 1,
+    "answer": "共1篇",
+    "verified": false
+   },
+   "T12-1": {
+    "source": 1,
+    "answer": "5级",
+    "verified": false
+   },
+   "T12-2": {
+    "source": 1,
+    "answer": "99.64%",
+    "verified": false
+   },
+   "T12-3": {
+    "source": 1,
+    "answer": "6级",
+    "verified": false
+   },
+   "T12-4": {
+    "source": 1,
+    "answer": "95.1%",
+    "verified": false
+   },
+   "T12-5": {
+    "source": 1,
+    "answer": "99.64%",
+    "verified": false
+   },
+   "T12-6": {
+    "source": 1,
+    "answer": "8秒",
+    "verified": false
+   }
+  },
+  "large/evidence": {
+   "T03-1": {
+    "source": 1,
+    "answer": "704×576"
+   },
+   "T03-2": {
+    "source": 1,
+    "answer": "13至18帧/秒"
+   },
+   "T03-3": {
+    "source": 1,
+    "answer": "大于85%"
+   },
+   "T03-4": {
+    "source": 1,
+    "answer": "小于1%"
+   },
+   "T03-5": {
+    "source": 0,
+    "answer": ""
+   },
+   "T03-6": {
+    "source": 0,
+    "answer": ""
+   },
+   "T04-1": {
+    "source": 1,
+    "answer": "Cascade"
+   },
+   "T04-2": {
+    "source": 1,
+    "answer": "98.3%"
+   },
+   "T04-3": {
+    "source": 1,
+    "answer": "97.1%"
+   },
+   "T04-4": {
+    "source": 0,
+    "answer": ""
+   },
+   "T04-5": {
+    "source": 0,
+    "answer": ""
+   },
+   "T04-6": {
+    "source": 0,
+    "answer": ""
+   },
+   "T05-1": {
+    "source": 0,
+    "answer": ""
+   },
+   "T05-2": {
+    "source": 1,
+    "answer": "97.99%"
+   },
+   "T05-3": {
+    "source": 1,
+    "answer": "94.12%"
+   },
+   "T05-4": {
+    "source": 1,
+    "answer": "3毫米"
+   },
+   "T05-5": {
+    "source": 0,
+    "answer": ""
+   },
+   "T05-6": {
+    "source": 0,
+    "answer": ""
+   },
+   "T06-1": {
+    "source": 1,
+    "answer": "无人机航拍视频"
+   },
+   "T06-2": {
+    "source": 1,
+    "answer": "0.1秒"
+   },
+   "T06-3": {
+    "source": 1,
+    "answer": "0.1米/像素"
+   },
+   "T06-4": {
+    "source": 1,
+    "answer": "四分位差法"
+   },
+   "T06-5": {
+    "source": 0,
+    "answer": ""
+   },
+   "T06-6": {
+    "source": 0,
+    "answer": ""
+   },
+   "T07-1": {
+    "source": 0,
+    "answer": ""
+   },
+   "T07-2": {
+    "source": 0,
+    "answer": ""
+   },
+   "T07-3": {
+    "source": 0,
+    "answer": ""
+   },
+   "T07-4": {
+    "source": 2,
+    "answer": "97%"
+   },
+   "T07-5": {
+    "source": 0,
+    "answer": ""
+   },
+   "T07-6": {
+    "source": 0,
+    "answer": ""
+   },
+   "T08-1": {
+    "source": 1,
+    "answer": "Carsim和Simulink"
+   },
+   "T08-2": {
+    "source": 0,
+    "answer": ""
+   },
+   "T08-3": {
+    "source": 0,
+    "answer": ""
+   },
+   "T08-4": {
+    "source": 0,
+    "answer": ""
+   },
+   "T08-5": {
+    "source": 0,
+    "answer": ""
+   },
+   "T08-6": {
+    "source": 0,
+    "answer": ""
+   },
+   "T09-1": {
+    "source": 1,
+    "answer": "Hadoop环境"
+   },
+   "T09-2": {
+    "source": 1,
+    "answer": "240"
+   },
+   "T09-3": {
+    "source": 1,
+    "answer": "102 MB"
+   },
+   "T09-4": {
+    "source": 0,
+    "answer": ""
+   },
+   "T09-5": {
+    "source": 0,
+    "answer": ""
+   },
+   "T09-6": {
+    "source": 0,
+    "answer": ""
+   },
+   "T10-1": {
+    "source": 1,
+    "answer": "神经网络"
+   },
+   "T10-2": {
+    "source": 1,
+    "answer": "1千米"
+   },
+   "T10-3": {
+    "source": 1,
+    "answer": "500米"
+   },
+   "T10-4": {
+    "source": 1,
+    "answer": "蚁群优化算法"
+   },
+   "T10-5": {
+    "source": 0,
+    "answer": ""
+   },
+   "T10-6": {
+    "source": 0,
+    "answer": ""
+   },
+   "T11-1": {
+    "source": 1,
+    "answer": "试验"
+   },
+   "T11-2": {
+    "source": 1,
+    "answer": "自然驾驶数据集"
+   },
+   "T11-3": {
+    "source": 1,
+    "answer": "融合指标"
+   },
+   "T11-4": {
+    "source": 1,
+    "answer": "驾驶绩效指标"
+   },
+   "T11-5": {
+    "source": 0,
+    "answer": ""
+   },
+   "T11-6": {
+    "source": 0,
+    "answer": ""
+   },
+   "T12-1": {
+    "source": 2,
+    "answer": "5级"
+   },
+   "T12-2": {
+    "source": 1,
+    "answer": "99.64%"
+   },
+   "T12-3": {
+    "source": 1,
+    "answer": "6级"
+   },
+   "T12-4": {
+    "source": 1,
+    "answer": "95.1%"
+   },
+   "T12-5": {
+    "source": 0,
+    "answer": ""
+   },
+   "T12-6": {
+    "source": 0,
+    "answer": ""
+   }
+  },
+  "large/precise": {
+   "T03-1": {
+    "source": 1,
+    "answer": "704×576像素",
+    "verified": true
+   },
+   "T03-2": {
+    "source": 1,
+    "answer": "13至18帧/秒",
+    "verified": true
+   },
+   "T03-3": {
+    "source": 1,
+    "answer": "大于85%",
+    "verified": true
+   },
+   "T03-4": {
+    "source": 1,
+    "answer": "小于1%",
+    "verified": true
+   },
+   "T03-5": {
+    "source": 1,
+    "answer": "小于1%",
+    "verified": true
+   },
+   "T03-6": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "T04-1": {
+    "source": 1,
+    "answer": "Cascade结构",
+    "verified": true
+   },
+   "T04-2": {
+    "source": 1,
+    "answer": "98.3%",
+    "verified": true
+   },
+   "T04-3": {
+    "source": 1,
+    "answer": "97.1%",
+    "verified": true
+   },
+   "T04-4": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "T04-5": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "T04-6": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "T05-1": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "T05-2": {
+    "source": 1,
+    "answer": "97.99%",
+    "verified": true
+   },
+   "T05-3": {
+    "source": 1,
+    "answer": "94.12%",
+    "verified": true
+   },
+   "T05-4": {
+    "source": 1,
+    "answer": "3毫米",
+    "verified": true
+   },
+   "T05-5": {
+    "source": 1,
+    "answer": "3毫米",
+    "verified": false
+   },
+   "T05-6": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "T06-1": {
+    "source": 1,
+    "answer": "无人机航拍视频",
+    "verified": false
+   },
+   "T06-2": {
+    "source": 1,
+    "answer": "0.1秒",
+    "verified": true
+   },
+   "T06-3": {
+    "source": 1,
+    "answer": "0.1米/像素",
+    "verified": true
+   },
+   "T06-4": {
+    "source": 1,
+    "answer": "四分位差法",
+    "verified": true
+   },
+   "T06-5": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "T06-6": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "T07-1": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "T07-2": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "T07-3": {
+    "source": 1,
+    "answer": "99.64%",
+    "verified": true
+   },
+   "T07-4": {
+    "source": 2,
+    "answer": "97%",
+    "verified": true
+   },
+   "T07-5": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "T07-6": {
+    "source": 2,
+    "answer": "97.99%",
+    "verified": false
+   },
+   "T08-1": {
+    "source": 1,
+    "answer": "Carsim和Simulink",
+    "verified": true
+   },
+   "T08-2": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "T08-3": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "T08-4": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "T08-5": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "T08-6": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "T09-1": {
+    "source": 1,
+    "answer": "Hadoop环境",
+    "verified": true
+   },
+   "T09-2": {
+    "source": 1,
+    "answer": "240棵决策树",
+    "verified": true
+   },
+   "T09-3": {
+    "source": 1,
+    "answer": "102 MB",
+    "verified": true
+   },
+   "T09-4": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "T09-5": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "T09-6": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "T10-1": {
+    "source": 1,
+    "answer": "神经网络",
+    "verified": true
+   },
+   "T10-2": {
+    "source": 1,
+    "answer": "1千米",
+    "verified": true
+   },
+   "T10-3": {
+    "source": 1,
+    "answer": "500米",
+    "verified": true
+   },
+   "T10-4": {
+    "source": 1,
+    "answer": "蚁群优化算法",
+    "verified": true
+   },
+   "T10-5": {
+    "source": 1,
+    "answer": "下降",
+    "verified": false
+   },
+   "T10-6": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "T11-1": {
+    "source": 1,
+    "answer": "试验",
+    "verified": true
+   },
+   "T11-2": {
+    "source": 1,
+    "answer": "自然驾驶数据集",
+    "verified": false
+   },
+   "T11-3": {
+    "source": 1,
+    "answer": "融合指标",
+    "verified": true
+   },
+   "T11-4": {
+    "source": 1,
+    "answer": "驾驶绩效指标",
+    "verified": true
+   },
+   "T11-5": {
+    "source": 1,
+    "answer": "出现最多的是融合指标",
+    "verified": false
+   },
+   "T11-6": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "T12-1": {
+    "source": 2,
+    "answer": "5级",
+    "verified": true
+   },
+   "T12-2": {
+    "source": 1,
+    "answer": "99.64%",
+    "verified": true
+   },
+   "T12-3": {
+    "source": 1,
+    "answer": "6级",
+    "verified": true
+   },
+   "T12-4": {
+    "source": 1,
+    "answer": "95.1%",
+    "verified": true
+   },
+   "T12-5": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "T12-6": {
+    "source": 1,
+    "answer": "95.1%",
+    "verified": false
+   }
+  },
+  "large/anchor": {
+   "T03-1": {
+    "source": 1,
+    "answer": "704×576"
+   },
+   "T03-2": {
+    "source": 1,
+    "answer": "13至18帧/秒"
+   },
+   "T03-3": {
+    "source": 1,
+    "answer": "大于85%"
+   },
+   "T03-4": {
+    "source": 1,
+    "answer": "小于1%"
+   },
+   "T03-5": {
+    "source": 0,
+    "answer": ""
+   },
+   "T03-6": {
+    "source": 0,
+    "answer": ""
+   },
+   "T04-1": {
+    "source": 1,
+    "answer": "Cascade"
+   },
+   "T04-2": {
+    "source": 1,
+    "answer": "98.3%"
+   },
+   "T04-3": {
+    "source": 1,
+    "answer": "97.1%"
+   },
+   "T04-4": {
+    "source": 1,
+    "answer": "小于0.1秒"
+   },
+   "T04-5": {
+    "source": 0,
+    "answer": ""
+   },
+   "T04-6": {
+    "source": 0,
+    "answer": ""
+   },
+   "T05-1": {
+    "source": 1,
+    "answer": "人工标注"
+   },
+   "T05-2": {
+    "source": 1,
+    "answer": "97.99%"
+   },
+   "T05-3": {
+    "source": 1,
+    "answer": "94.12%"
+   },
+   "T05-4": {
+    "source": 1,
+    "answer": "3毫米"
+   },
+   "T05-5": {
+    "source": 0,
+    "answer": ""
+   },
+   "T05-6": {
+    "source": 0,
+    "answer": ""
+   },
+   "T06-1": {
+    "source": 1,
+    "answer": "无人机航拍视频"
+   },
+   "T06-2": {
+    "source": 1,
+    "answer": "0.1秒"
+   },
+   "T06-3": {
+    "source": 1,
+    "answer": "0.1米/像素"
+   },
+   "T06-4": {
+    "source": 1,
+    "answer": "四分位差法"
+   },
+   "T06-5": {
+    "source": 0,
+    "answer": ""
+   },
+   "T06-6": {
+    "source": 0,
+    "answer": ""
+   },
+   "T07-1": {
+    "source": 1,
+    "answer": "SVM"
+   },
+   "T07-2": {
+    "source": 1,
+    "answer": "LSTM"
+   },
+   "T07-3": {
+    "source": 1,
+    "answer": "99%"
+   },
+   "T07-4": {
+    "source": 1,
+    "answer": "97%"
+   },
+   "T07-5": {
+    "source": 0,
+    "answer": ""
+   },
+   "T07-6": {
+    "source": 0,
+    "answer": ""
+   },
+   "T08-1": {
+    "source": 1,
+    "answer": "Carsim和Simulink"
+   },
+   "T08-2": {
+    "source": 1,
+    "answer": "0.1956米"
+   },
+   "T08-3": {
+    "source": 1,
+    "answer": "0.276度"
+   },
+   "T08-4": {
+    "source": 1,
+    "answer": "53.97%"
+   },
+   "T08-5": {
+    "source": 1,
+    "answer": "0.1956米"
+   },
+   "T08-6": {
+    "source": 0,
+    "answer": ""
+   },
+   "T09-1": {
+    "source": 1,
+    "answer": "Hadoop环境"
+   },
+   "T09-2": {
+    "source": 1,
+    "answer": "240"
+   },
+   "T09-3": {
+    "source": 1,
+    "answer": "102 MB"
+   },
+   "T09-4": {
+    "source": 1,
+    "answer": "MAPE"
+   },
+   "T09-5": {
+    "source": 0,
+    "answer": ""
+   },
+   "T09-6": {
+    "source": 0,
+    "answer": ""
+   },
+   "T10-1": {
+    "source": 1,
+    "answer": "神经网络"
+   },
+   "T10-2": {
+    "source": 1,
+    "answer": "1千米"
+   },
+   "T10-3": {
+    "source": 1,
+    "answer": "500米"
+   },
+   "T10-4": {
+    "source": 1,
+    "answer": "蚁群优化算法"
+   },
+   "T10-5": {
+    "source": 0,
+    "answer": ""
+   },
+   "T10-6": {
+    "source": 0,
+    "answer": ""
+   },
+   "T11-1": {
+    "source": 1,
+    "answer": "试验"
+   },
+   "T11-2": {
+    "source": 1,
+    "answer": "自然驾驶数据集"
+   },
+   "T11-3": {
+    "source": 1,
+    "answer": "融合指标"
+   },
+   "T11-4": {
+    "source": 1,
+    "answer": "驾驶绩效指标"
+   },
+   "T11-5": {
+    "source": 0,
+    "answer": ""
+   },
+   "T11-6": {
+    "source": 0,
+    "answer": ""
+   },
+   "T12-1": {
+    "source": 1,
+    "answer": "5级"
+   },
+   "T12-2": {
+    "source": 1,
+    "answer": "99.64%"
+   },
+   "T12-3": {
+    "source": 1,
+    "answer": "6级"
+   },
+   "T12-4": {
+    "source": 1,
+    "answer": "95.1%"
+   },
+   "T12-5": {
+    "source": 0,
+    "answer": ""
+   },
+   "T12-6": {
+    "source": 0,
+    "answer": ""
+   }
+  },
+  "large/anchor-precise": {
+   "T03-1": {
+    "source": 1,
+    "answer": "704×576像素",
+    "verified": true
+   },
+   "T03-2": {
+    "source": 1,
+    "answer": "13至18帧/秒",
+    "verified": true
+   },
+   "T03-3": {
+    "source": 1,
+    "answer": "大于85%",
+    "verified": true
+   },
+   "T03-4": {
+    "source": 1,
+    "answer": "小于1%",
+    "verified": true
+   },
+   "T03-5": {
+    "source": 1,
+    "answer": "小于1%",
+    "verified": true
+   },
+   "T03-6": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "T04-1": {
+    "source": 1,
+    "answer": "Cascade结构",
+    "verified": true
+   },
+   "T04-2": {
+    "source": 1,
+    "answer": "98.3%",
+    "verified": true
+   },
+   "T04-3": {
+    "source": 1,
+    "answer": "97.1%",
+    "verified": true
+   },
+   "T04-4": {
+    "source": 1,
+    "answer": "每次定位的平均用时小于0.1秒",
+    "verified": true
+   },
+   "T04-5": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "T04-6": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "T05-1": {
+    "source": 1,
+    "answer": "人工标注",
+    "verified": true
+   },
+   "T05-2": {
+    "source": 1,
+    "answer": "97.99%",
+    "verified": true
+   },
+   "T05-3": {
+    "source": 1,
+    "answer": "94.12%",
+    "verified": true
+   },
+   "T05-4": {
+    "source": 1,
+    "answer": "3毫米",
+    "verified": true
+   },
+   "T05-5": {
+    "source": 1,
+    "answer": "3毫米",
+    "verified": false
+   },
+   "T05-6": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "T06-1": {
+    "source": 1,
+    "answer": "无人机航拍视频",
+    "verified": false
+   },
+   "T06-2": {
+    "source": 1,
+    "answer": "0.1秒",
+    "verified": true
+   },
+   "T06-3": {
+    "source": 1,
+    "answer": "0.1米/像素",
+    "verified": true
+   },
+   "T06-4": {
+    "source": 1,
+    "answer": "四分位差法",
+    "verified": true
+   },
+   "T06-5": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "T06-6": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "T07-1": {
+    "source": 1,
+    "answer": "SVM",
+    "verified": false
+   },
+   "T07-2": {
+    "source": 1,
+    "answer": "用LSTM预测跟驰速度",
+    "verified": true
+   },
+   "T07-3": {
+    "source": 1,
+    "answer": "99%",
+    "verified": true
+   },
+   "T07-4": {
+    "source": 1,
+    "answer": "97%",
+    "verified": true
+   },
+   "T07-5": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "T07-6": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "T08-1": {
+    "source": 1,
+    "answer": "Carsim和Simulink",
+    "verified": true
+   },
+   "T08-2": {
+    "source": 1,
+    "answer": "0.1956米",
+    "verified": true
+   },
+   "T08-3": {
+    "source": 1,
+    "answer": "0.276度",
+    "verified": true
+   },
+   "T08-4": {
+    "source": 1,
+    "answer": "53.97%",
+    "verified": true
+   },
+   "T08-5": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "T08-6": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "T09-1": {
+    "source": 1,
+    "answer": "Hadoop环境",
+    "verified": true
+   },
+   "T09-2": {
+    "source": 1,
+    "answer": "240棵决策树",
+    "verified": true
+   },
+   "T09-3": {
+    "source": 1,
+    "answer": "102 MB",
+    "verified": true
+   },
+   "T09-4": {
+    "source": 1,
+    "answer": "MAPE",
+    "verified": true
+   },
+   "T09-5": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "T09-6": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "T10-1": {
+    "source": 1,
+    "answer": "神经网络",
+    "verified": true
+   },
+   "T10-2": {
+    "source": 1,
+    "answer": "1千米",
+    "verified": true
+   },
+   "T10-3": {
+    "source": 1,
+    "answer": "500米",
+    "verified": true
+   },
+   "T10-4": {
+    "source": 1,
+    "answer": "蚁群优化算法",
+    "verified": true
+   },
+   "T10-5": {
+    "source": 1,
+    "answer": "下降",
+    "verified": false
+   },
+   "T10-6": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "T11-1": {
+    "source": 1,
+    "answer": "试验",
+    "verified": true
+   },
+   "T11-2": {
+    "source": 1,
+    "answer": "自然驾驶数据集",
+    "verified": false
+   },
+   "T11-3": {
+    "source": 1,
+    "answer": "融合指标",
+    "verified": true
+   },
+   "T11-4": {
+    "source": 1,
+    "answer": "驾驶绩效指标",
+    "verified": true
+   },
+   "T11-5": {
+    "source": 1,
+    "answer": "出现最多的是融合指标",
+    "verified": false
+   },
+   "T11-6": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "T12-1": {
+    "source": 1,
+    "answer": "5级",
+    "verified": true
+   },
+   "T12-2": {
+    "source": 1,
+    "answer": "99.64%",
+    "verified": true
+   },
+   "T12-3": {
+    "source": 1,
+    "answer": "6级",
+    "verified": true
+   },
+   "T12-4": {
+    "source": 1,
+    "answer": "95.1%",
+    "verified": true
+   },
+   "T12-5": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "T12-6": {
+    "source": 1,
+    "answer": "95.1%",
+    "verified": false
+   }
+  }
+ },
+ "english": {
+  "small/evidence": {
+   "572a07c11d046914007796d5": {
+    "source": 1,
+    "answer": "handheld GPS devices"
+   },
+   "5729e500af94a219006aa6b8": {
+    "source": 2,
+    "answer": "the last glacial maximum"
+   },
+   "5728349dff5b5019007d9eff": {
+    "source": 1,
+    "answer": "The Amazon rainforest"
+   },
+   "5a0c98fef5590b0018dab49d": {
+    "source": 2,
+    "answer": "the graph"
+   },
+   "5a0c7cb3f5590b0018dab429": {
+    "source": 1,
+    "answer": "Terra preta"
+   },
+   "572648e8dd62a815002e8077": {
+    "source": 1,
+    "answer": "as their main method of locomotion"
+   },
+   "572647d0708984140094c14b": {
+    "source": 1,
+    "answer": "mesoglea"
+   },
+   "5726431d271a42140099d7f6": {
+    "source": 0,
+    "answer": "planktonic plants"
+   },
+   "5a835482e60761001a2eb598": {
+    "source": 0,
+    "answer": "cells bound by inter-cell connections and carpet-like basement membranes; muscles; nervous systems; and some have sensory organs"
+   },
+   "5a839ccfe60761001a2eb823": {
+    "source": 2,
+    "answer": "505 million years ago"
+   },
+   "5725d42a89a1e219009abf5a": {
+    "source": 1,
+    "answer": "Madera"
+   },
+   "5725f8f5ec44d21400f3d7b1": {
+    "source": 1,
+    "answer": "158,349"
+   },
+   "5725cfd0271a42140099d228": {
+    "source": 1,
+    "answer": "47"
+   },
+   "5a7b05cd21c2de001afe9cda": {
+    "source": 1,
+    "answer": "1872"
+   },
+   "5a7b079b21c2de001afe9cf9": {
+    "source": 0,
+    "answer": ""
+   },
+   "572629c6271a42140099d6a4": {
+    "source": 0,
+    "answer": "packet switching"
+   },
+   "572629c6271a42140099d6a6": {
+    "source": 0,
+    "answer": "filter feeding"
+   },
+   "57263fd138643c19005ad37e": {
+    "source": 1,
+    "answer": "a time-sharing system, based on Kemney's work at Dartmouth—which used a computer on loan from GE"
+   },
+   "5a605197eae51e001ab14d0e": {
+    "source": 1,
+    "answer": "yes"
+   },
+   "5a668172f038b7001ab0bef8": {
+    "source": 2,
+    "answer": "the sequence number of the packet"
+   },
+   "5726559edd62a815002e81c9": {
+    "source": 1,
+    "answer": "1350"
+   },
+   "5726542ff1498d1400e8dc29": {
+    "source": 2,
+    "answer": "100,000"
+   },
+   "572654e2708984140094c2b9": {
+    "source": 1,
+    "answer": "almost a million people"
+   },
+   "5a2ecd6da83784001a7d24ab": {
+    "source": 0,
+    "answer": ""
+   },
+   "5a2ecb43a83784001a7d248b": {
+    "source": 1,
+    "answer": "1347"
+   },
+   "572667e2f1498d1400e8de90": {
+    "source": 2,
+    "answer": "xenoliths"
+   },
+   "572673f5708984140094c69b": {
+    "source": 2,
+    "answer": "dikes"
+   },
+   "57267947f1498d1400e8e0f0": {
+    "source": 1,
+    "answer": "petrographic microscope"
+   },
+   "5a57f0ea770dc0001aeefee6": {
+    "source": 0,
+    "answer": "fossilization"
+   },
+   "5a581adb770dc0001aeefff7": {
+    "source": 1,
+    "answer": "the origin of the science of geology"
+   },
+   "5726d8bd708984140094d35c": {
+    "source": 0,
+    "answer": "tobacco and patent medicines"
+   },
+   "5726e179dd62a815002e93ae": {
+    "source": 2,
+    "answer": "Harvard's graduate schools"
+   },
+   "5726f7715951b619008f838d": {
+    "source": 0,
+    "answer": "The high risk of a conflict of interest and/or the avoidance of absolute powers."
+   },
+   "5a6ce2ec4eec6b001a80a679": {
+    "source": 0,
+    "answer": "The high cost of medications and drug-related technology, combined with the potential impact of medications and pharmacy services on patient-care outcomes and patient safety, make it imperative that hospital pharmacies perform at the highest level possible."
+   },
+   "5a6ce1054eec6b001a80a668": {
+    "source": 0,
+    "answer": ""
+   },
+   "572807802ca10214002d9bf8": {
+    "source": 0,
+    "answer": "LeGrande"
+   },
+   "5728d9403acd2414000e001c": {
+    "source": 0,
+    "answer": "a constitutional impasse in which two public agencies, especially two equally sovereign branches of government, conflict"
+   },
+   "5728fd3c3f37b31900477f2e": {
+    "source": 0,
+    "answer": ""
+   },
+   "5a66893ff038b7001ab0bf75": {
+    "source": 2,
+    "answer": "A plea of not guilty."
+   },
+   "5a665002846392001a1e1ab4": {
+    "source": 0,
+    "answer": "the state and its laws"
+   },
+   "57273d8bf1498d1400e8f4ff": {
+    "source": 1,
+    "answer": "residential and non-residential (commercial/institutional)"
+   },
+   "57274f67708984140094dbf5": {
+    "source": 2,
+    "answer": "negative effects of rapid urban sprawl"
+   },
+   "57273d8bf1498d1400e8f500": {
+    "source": 2,
+    "answer": "heavy/highway, heavy civil or heavy engineering"
+   },
+   "5a25e0a9ef59cd001a623d02": {
+    "source": 2,
+    "answer": "malum in se considerations"
+   },
+   "5a25d89aef59cd001a623cfa": {
+    "source": 1,
+    "answer": "the owner's equity in the property"
+   },
+   "5727515f708984140094dc11": {
+    "source": 1,
+    "answer": "The South African Schools Act of 1996 recognises two categories of schools: \"public\" (state-controlled) and \"independent\" (which includes traditional private schools and schools which are privately governed[clarification needed].)"
+   },
+   "57274b35f1498d1400e8f5d6": {
+    "source": 1,
+    "answer": "tuition fees"
+   },
+   "572758e0f1498d1400e8f6b1": {
+    "source": 2,
+    "answer": "charter status"
+   },
+   "5a678908f038b7001ab0c296": {
+    "source": 0,
+    "answer": ""
+   },
+   "5a67b759f038b7001ab0c43b": {
+    "source": 1,
+    "answer": "Model C"
+   },
+   "5727d0f73acd2414000ded13": {
+    "source": 1,
+    "answer": "1980s"
+   },
+   "5727d4922ca10214002d977c": {
+    "source": 2,
+    "answer": "mid-May"
+   },
+   "5727afa82ca10214002d93c2": {
+    "source": 1,
+    "answer": "1636"
+   },
+   "5a82325231013a001a3352ba": {
+    "source": 1,
+    "answer": "nothing for their children to attend, including room and board."
+   },
+   "5a82001531013a001a3350a1": {
+    "source": 0,
+    "answer": "Puritan ministers"
+   },
+   "572821274b864d1900164510": {
+    "source": 1,
+    "answer": "617 ft (188 m)"
+   },
+   "572815d9ff5b5019007d9cbf": {
+    "source": 2,
+    "answer": "extension of the Florida East Coast Railway further south drew visitors to other areas."
+   },
+   "57282358ff5b5019007d9ddf": {
+    "source": 1,
+    "answer": "thunderstorms"
+   },
+   "5a1c8d0bb4fb5d00187146be": {
+    "source": 2,
+    "answer": "humidity"
+   },
+   "5a1c883cb4fb5d0018714670": {
+    "source": 1,
+    "answer": "negative effects of rapid urban sprawl"
+   },
+   "572a2224af94a219006aa826": {
+    "source": 2,
+    "answer": "rampant violence"
+   },
+   "5727f2714b864d1900164075": {
+    "source": 2,
+    "answer": "gender inequality in education can result to low economic growth"
+   },
+   "5729d609af94a219006aa663": {
+    "source": 1,
+    "answer": "mechanization and automation"
+   },
+   "5ad243a7d7d075001a428a07": {
+    "source": 0,
+    "answer": "differences in value added by different classifications of workers"
+   },
+   "5ad264e2d7d075001a42917d": {
+    "source": 0,
+    "answer": "reduced consumer demand"
+   },
+   "57284e9fff5b5019007da153": {
+    "source": 1,
+    "answer": "Renmin University's campus in Haidian District."
+   },
+   "572853e8ff5b5019007da18a": {
+    "source": 1,
+    "answer": "rigorous, intense learning experience"
+   },
+   "572843304b864d1900164848": {
+    "source": 1,
+    "answer": "Des Moines College, Kalamazoo College, Butler University, and Stetson University"
+   },
+   "5acf8d4077cf76001a6851f7": {
+    "source": 0,
+    "answer": "long-term development and plans of the university"
+   },
+   "5acf808877cf76001a685005": {
+    "source": 1,
+    "answer": "varsity football from the university in an attempt to emphasize academics over athletics, instituted the undergraduate college's liberal-arts curriculum known as the Common Core, and organized the university's graduate work into its current[when?] four divisions."
+   },
+   "572871bd3acd2414000dfa06": {
+    "source": 1,
+    "answer": "9"
+   },
+   "57286ead2ca10214002da348": {
+    "source": 0,
+    "answer": "1285"
+   },
+   "572879574b864d1900164a17": {
+    "source": 1,
+    "answer": "Confucian governmental practices and examinations based on the Classics"
+   },
+   "5ad40ac5604f3c001a3fffc7": {
+    "source": 0,
+    "answer": "Mingo"
+   },
+   "5ad40d89604f3c001a4000d2": {
+    "source": 0,
+    "answer": "The Central Secretariat (or Zhongshu Sheng)"
+   },
+   "5729f69caf94a219006aa6f9": {
+    "source": 1,
+    "answer": "A B cell"
+   },
+   "5728fd206aef05140015494e": {
+    "source": 2,
+    "answer": "lactobacilli"
+   },
+   "5729f69caf94a219006aa6fa": {
+    "source": 1,
+    "answer": "proteolysis"
+   },
+   "5ad4d2d65b96ef001a10a1f8": {
+    "source": 0,
+    "answer": "None"
+   },
+   "5ad4ca235b96ef001a10a0b9": {
+    "source": 2,
+    "answer": "by the activity of digestive enzymes or following a respiratory burst that releases free radicals into the phagolysosome."
+   },
+   "572949306aef051400154c6a": {
+    "source": 1,
+    "answer": "0.5–1.4 m [50–140 cm]"
+   },
+   "57293e983f37b3190047818c": {
+    "source": 1,
+    "answer": "16"
+   },
+   "57294baaaf94a219006aa26d": {
+    "source": 2,
+    "answer": "the large scale approach as in the previous IPCC assessment reports."
+   },
+   "5a3e5697378766001a002598": {
+    "source": 0,
+    "answer": "2001"
+   },
+   "5a3e582e378766001a0025a2": {
+    "source": 0,
+    "answer": ""
+   },
+   "5729727baf94a219006aa43a": {
+    "source": 2,
+    "answer": "public-key cryptography"
+   },
+   "57297a276aef051400154f8b": {
+    "source": 1,
+    "answer": "22n + 1"
+   },
+   "57299ec43f37b3190047850e": {
+    "source": 2,
+    "answer": "prime powers"
+   },
+   "5a8930573b2508001a72a504": {
+    "source": 1,
+    "answer": "the Lucas–Lehmer test"
+   },
+   "5a8929e43b2508001a72a4db": {
+    "source": 0,
+    "answer": "Leibniz"
+   },
+   "57300580b2c2fd140056874d": {
+    "source": 1,
+    "answer": "3000 yr BP"
+   },
+   "572ff935b2c2fd140056869e": {
+    "source": 1,
+    "answer": "Zaltbommel"
+   },
+   "572ff35f947a6a140053ce66": {
+    "source": 0,
+    "answer": "viniculture"
+   },
+   "5ad2a901d7d075001a429e2b": {
+    "source": 2,
+    "answer": "four"
+   },
+   "5ad2b3bcd7d075001a429fa6": {
+    "source": 1,
+    "answer": "two"
+   },
+   "572fd47fa23a5019007fca57": {
+    "source": 1,
+    "answer": "any member"
+   },
+   "572fbf21a23a5019007fc93a": {
+    "source": 1,
+    "answer": "The Queen"
+   },
+   "572fdbb004bcaa1900d76dda": {
+    "source": 1,
+    "answer": "Labour"
+   },
+   "5ad0327377cf76001a686e06": {
+    "source": 1,
+    "answer": "scrutinize"
+   },
+   "5ad025df77cf76001a686ba2": {
+    "source": 1,
+    "answer": "a Scottish Assembly"
+   },
+   "57300137b2c2fd1400568717": {
+    "source": 1,
+    "answer": "Sayyid Abul Ala Maududi"
+   },
+   "572ff760b2c2fd140056867a": {
+    "source": 2,
+    "answer": "democracy"
+   },
+   "573004bf947a6a140053cf59": {
+    "source": 1,
+    "answer": "75%"
+   },
+   "5acfebe477cf76001a6864d8": {
+    "source": 0,
+    "answer": "domestic Islamists"
+   },
+   "5acfea0677cf76001a686464": {
+    "source": 0,
+    "answer": "Mahmud Fami Naqrashi"
+   },
+   "573081c2069b531400832136": {
+    "source": 0,
+    "answer": "supreme legislature"
+   },
+   "5730909d8ab72b1400f9c58b": {
+    "source": 1,
+    "answer": "maps"
+   },
+   "5730b255396df919000962b0": {
+    "source": 2,
+    "answer": "China"
+   },
+   "5ad02e8277cf76001a686d50": {
+    "source": 0,
+    "answer": ""
+   },
+   "5ad02aff77cf76001a686c80": {
+    "source": 0,
+    "answer": "we the West and \"them\" the East, or \"here\" in the West and \"there\" in the East"
+   },
+   "573383d0d058e614000b5c39": {
+    "source": 2,
+    "answer": "February 2011"
+   },
+   "57337ea24776f41900660bd2": {
+    "source": 2,
+    "answer": "219,000 (around 34% percent)"
+   },
+   "5733647e4776f419006609af": {
+    "source": 1,
+    "answer": "Pawiak"
+   },
+   "5ad5071f5b96ef001a10aa3a": {
+    "source": 1,
+    "answer": "since at least the mid-14th century"
+   },
+   "5ad508665b96ef001a10aa68": {
+    "source": 1,
+    "answer": "Władysław Szpilman"
+   },
+   "57340b1bd058e614000b6869": {
+    "source": 1,
+    "answer": "King George III"
+   },
+   "5733fb7bd058e614000b66ff": {
+    "source": 0,
+    "answer": "Major General James Abercrombie"
+   },
+   "5733d7cbd058e614000b63ae": {
+    "source": 2,
+    "answer": "Iroquois Confederation"
+   },
+   "5ad3a839604f3c001a3feaf3": {
+    "source": 2,
+    "answer": "the Miami village"
+   },
+   "5ad3a342604f3c001a3fea59": {
+    "source": 0,
+    "answer": "fewer"
+   },
+   "57376c50c3c5551400e51ed0": {
+    "source": 1,
+    "answer": "orthogonal components"
+   },
+   "5737a84dc3c5551400e51f5b": {
+    "source": 1,
+    "answer": "friction"
+   },
+   "5737958b1c456719005744c3": {
+    "source": 2,
+    "answer": "repulsion of like charges under the influence of the electromagnetic force"
+   },
+   "5ad28614d7d075001a4298c1": {
+    "source": 2,
+    "answer": "Pauli repulsion"
+   },
+   "5ad26c15d7d075001a42937f": {
+    "source": 1,
+    "answer": "Galileo"
+   }
+  },
+  "small/precise": {
+   "572a07c11d046914007796d5": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5729e500af94a219006aa6b8": {
+    "source": 0,
+    "answer": "Oligocene",
+    "verified": false
+   },
+   "5728349dff5b5019007d9eff": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5a0c98fef5590b0018dab49d": {
+    "source": 0,
+    "answer": "climate",
+    "verified": false
+   },
+   "5a0c7cb3f5590b0018dab429": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "572648e8dd62a815002e8077": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "572647d0708984140094c14b": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5726431d271a42140099d7f6": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5a835482e60761001a2eb598": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5a839ccfe60761001a2eb823": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5725d42a89a1e219009abf5a": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5725f8f5ec44d21400f3d7b1": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5725cfd0271a42140099d228": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5a7b05cd21c2de001afe9cda": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5a7b079b21c2de001afe9cf9": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "572629c6271a42140099d6a4": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "572629c6271a42140099d6a6": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "57263fd138643c19005ad37e": {
+    "source": 0,
+    "answer": "Warner Sinback decided to design a data network based on a voice-phone network to connect GE's four computer sales and service centers to facilitate a computer time-sharing service, which was the world's first commercial online service.",
+    "verified": false
+   },
+   "5a605197eae51e001ab14d0e": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5a668172f038b7001ab0bef8": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5726559edd62a815002e81c9": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5726542ff1498d1400e8dc29": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "572654e2708984140094c2b9": {
+    "source": 0,
+    "answer": "1 million",
+    "verified": false
+   },
+   "5a2ecd6da83784001a7d24ab": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5a2ecb43a83784001a7d248b": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "572667e2f1498d1400e8de90": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "572673f5708984140094c69b": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "57267947f1498d1400e8e0f0": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5a57f0ea770dc0001aeefee6": {
+    "source": 0,
+    "answer": "the uncertainties of fossilization, the localization of fossil types due to lateral changes in habitat (facies change in sedimentary strata), and that not all fossils may be found globally at the same time.",
+    "verified": false
+   },
+   "5a581adb770dc0001aeefff7": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5726d8bd708984140094d35c": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5726e179dd62a815002e93ae": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5726f7715951b619008f838d": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5a6ce2ec4eec6b001a80a679": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5a6ce1054eec6b001a80a668": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "572807802ca10214002d9bf8": {
+    "source": 0,
+    "answer": "LeGrande",
+    "verified": false
+   },
+   "5728d9403acd2414000e001c": {
+    "source": 0,
+    "answer": "the head of government of a country",
+    "verified": false
+   },
+   "5728fd3c3f37b31900477f2e": {
+    "source": 0,
+    "answer": "the Presiding Officer (or Deputy Presiding Officer)",
+    "verified": false
+   },
+   "5a66893ff038b7001ab0bf75": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5a665002846392001a1e1ab4": {
+    "source": 0,
+    "answer": "a new agency focused on the nonviolent practice of \"political warfare\" aimed at undermining the ideology",
+    "verified": false
+   },
+   "57273d8bf1498d1400e8f4ff": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "57274f67708984140094dbf5": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "57273d8bf1498d1400e8f500": {
+    "source": 0,
+    "answer": "heavy/highway, heavy civil or heavy engineering",
+    "verified": false
+   },
+   "5a25e0a9ef59cd001a623d02": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5a25d89aef59cd001a623cfa": {
+    "source": 0,
+    "answer": "accountants",
+    "verified": false
+   },
+   "5727515f708984140094dc11": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "57274b35f1498d1400e8f5d6": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "572758e0f1498d1400e8f6b1": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5a678908f038b7001ab0c296": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5a67b759f038b7001ab0c43b": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5727d0f73acd2414000ded13": {
+    "source": 0,
+    "answer": "1980s",
+    "verified": false
+   },
+   "5727d4922ca10214002d977c": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5727afa82ca10214002d93c2": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5a82325231013a001a3352ba": {
+    "source": 0,
+    "answer": "grants",
+    "verified": false
+   },
+   "5a82001531013a001a3350a1": {
+    "source": 0,
+    "answer": "Puritan ministers",
+    "verified": false
+   },
+   "572821274b864d1900164510": {
+    "source": 0,
+    "answer": "The tallest building in Downtown Jacksonville's skyline is the Bank of America Tower, constructed in 1990 as the Barnett Center.",
+    "verified": false
+   },
+   "572815d9ff5b5019007d9cbf": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "57282358ff5b5019007d9ddf": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5a1c8d0bb4fb5d00187146be": {
+    "source": 0,
+    "answer": "humidity",
+    "verified": false
+   },
+   "5a1c883cb4fb5d0018714670": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "572a2224af94a219006aa826": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5727f2714b864d1900164075": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5729d609af94a219006aa663": {
+    "source": 0,
+    "answer": "capital equipment",
+    "verified": false
+   },
+   "5ad243a7d7d075001a428a07": {
+    "source": 0,
+    "answer": "neoclassical economics",
+    "verified": false
+   },
+   "5ad264e2d7d075001a42917d": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "57284e9fff5b5019007da153": {
+    "source": 0,
+    "answer": "Renmin University's campus in Haidian District",
+    "verified": false
+   },
+   "572853e8ff5b5019007da18a": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "572843304b864d1900164848": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5acf8d4077cf76001a6851f7": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5acf808877cf76001a685005": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "572871bd3acd2414000dfa06": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "57286ead2ca10214002da348": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "572879574b864d1900164a17": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5ad40ac5604f3c001a3fffc7": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5ad40d89604f3c001a4000d2": {
+    "source": 0,
+    "answer": "William Johnson",
+    "verified": false
+   },
+   "5729f69caf94a219006aa6f9": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5728fd206aef05140015494e": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5729f69caf94a219006aa6fa": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5ad4d2d65b96ef001a10a1f8": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5ad4ca235b96ef001a10a0b9": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "572949306aef051400154c6a": {
+    "source": 0,
+    "answer": "0.5–1.4 m [50–140 cm]",
+    "verified": false
+   },
+   "57293e983f37b3190047818c": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "57294baaaf94a219006aa26d": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5a3e5697378766001a002598": {
+    "source": 0,
+    "answer": "the study",
+    "verified": false
+   },
+   "5a3e582e378766001a0025a2": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5729727baf94a219006aa43a": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "57297a276aef051400154f8b": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "57299ec43f37b3190047850e": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5a8930573b2508001a72a504": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5a8929e43b2508001a72a4db": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "57300580b2c2fd140056874d": {
+    "source": 0,
+    "answer": "Since ~3000 yr BP (= years Before Present)",
+    "verified": false
+   },
+   "572ff935b2c2fd140056869e": {
+    "source": 0,
+    "answer": "Brakel",
+    "verified": false
+   },
+   "572ff35f947a6a140053ce66": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5ad2a901d7d075001a429e2b": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5ad2b3bcd7d075001a429fa6": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "572fd47fa23a5019007fca57": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "572fbf21a23a5019007fc93a": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "572fdbb004bcaa1900d76dda": {
+    "source": 0,
+    "answer": "Labour",
+    "verified": false
+   },
+   "5ad0327377cf76001a686e06": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5ad025df77cf76001a686ba2": {
+    "source": 0,
+    "answer": "the 1979 Scottish devolution referendum",
+    "verified": false
+   },
+   "57300137b2c2fd1400568717": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "572ff760b2c2fd140056867a": {
+    "source": 0,
+    "answer": "democratic process",
+    "verified": false
+   },
+   "573004bf947a6a140053cf59": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5acfebe477cf76001a6864d8": {
+    "source": 0,
+    "answer": "attacks on government officials and tourists in Egypt, a bloody civil war in Algeria",
+    "verified": false
+   },
+   "5acfea0677cf76001a686464": {
+    "source": 0,
+    "answer": "Drancourt and Raoult",
+    "verified": false
+   },
+   "573081c2069b531400832136": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5730909d8ab72b1400f9c58b": {
+    "source": 0,
+    "answer": "blank space",
+    "verified": false
+   },
+   "5730b255396df919000962b0": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5ad02e8277cf76001a686d50": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5ad02aff77cf76001a686c80": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "573383d0d058e614000b5c39": {
+    "source": 0,
+    "answer": "2011",
+    "verified": false
+   },
+   "57337ea24776f41900660bd2": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5733647e4776f419006609af": {
+    "source": 0,
+    "answer": "Pawiak",
+    "verified": false
+   },
+   "5ad5071f5b96ef001a10aa3a": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5ad508665b96ef001a10aa68": {
+    "source": 0,
+    "answer": "Maria Skłodowska-Curie",
+    "verified": false
+   },
+   "57340b1bd058e614000b6869": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5733fb7bd058e614000b66ff": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5733d7cbd058e614000b63ae": {
+    "source": 0,
+    "answer": "the Mi'kmaq and the Abenaki were engaged in Father Le Loutre's War and still held sway in parts of Nova Scotia, Acadia, and the eastern portions of the province of Canada, as well as much of present-day Maine.",
+    "verified": false
+   },
+   "5ad3a839604f3c001a3feaf3": {
+    "source": 0,
+    "answer": "Pickawillany",
+    "verified": false
+   },
+   "5ad3a342604f3c001a3fea59": {
+    "source": 0,
+    "answer": "French population in North America",
+    "verified": false
+   },
+   "57376c50c3c5551400e51ed0": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5737a84dc3c5551400e51f5b": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5737958b1c456719005744c3": {
+    "source": 0,
+    "answer": "rock units",
+    "verified": false
+   },
+   "5ad28614d7d075001a4298c1": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5ad26c15d7d075001a42937f": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   }
+  },
+  "large/evidence": {
+   "572a07c11d046914007796d5": {
+    "source": 1,
+    "answer": "handheld GPS devices and programs like Google Earth"
+   },
+   "5729e500af94a219006aa6b8": {
+    "source": 0,
+    "answer": ""
+   },
+   "5728349dff5b5019007d9eff": {
+    "source": 1,
+    "answer": "The Amazon rainforest"
+   },
+   "5a0c98fef5590b0018dab49d": {
+    "source": 0,
+    "answer": ""
+   },
+   "5a0c7cb3f5590b0018dab429": {
+    "source": 0,
+    "answer": ""
+   },
+   "572648e8dd62a815002e8077": {
+    "source": 1,
+    "answer": "locomotion"
+   },
+   "572647d0708984140094c14b": {
+    "source": 1,
+    "answer": "mesoglea"
+   },
+   "5726431d271a42140099d7f6": {
+    "source": 0,
+    "answer": ""
+   },
+   "5a835482e60761001a2eb598": {
+    "source": 0,
+    "answer": ""
+   },
+   "5a839ccfe60761001a2eb823": {
+    "source": 0,
+    "answer": ""
+   },
+   "5725d42a89a1e219009abf5a": {
+    "source": 1,
+    "answer": "Madera"
+   },
+   "5725f8f5ec44d21400f3d7b1": {
+    "source": 2,
+    "answer": "68,511"
+   },
+   "5725cfd0271a42140099d228": {
+    "source": 1,
+    "answer": "47"
+   },
+   "5a7b05cd21c2de001afe9cda": {
+    "source": 0,
+    "answer": ""
+   },
+   "5a7b079b21c2de001afe9cf9": {
+    "source": 0,
+    "answer": ""
+   },
+   "572629c6271a42140099d6a4": {
+    "source": 1,
+    "answer": "packet switching"
+   },
+   "572629c6271a42140099d6a6": {
+    "source": 1,
+    "answer": "message routing"
+   },
+   "57263fd138643c19005ad37e": {
+    "source": 1,
+    "answer": "a time-sharing system, based on Kemney's work at Dartmouth"
+   },
+   "5a605197eae51e001ab14d0e": {
+    "source": 0,
+    "answer": ""
+   },
+   "5a668172f038b7001ab0bef8": {
+    "source": 1,
+    "answer": "destination address, source address, and port numbers"
+   },
+   "5726559edd62a815002e81c9": {
+    "source": 1,
+    "answer": "by the end of 1350"
+   },
+   "5726542ff1498d1400e8dc29": {
+    "source": 1,
+    "answer": "half"
+   },
+   "572654e2708984140094c2b9": {
+    "source": 1,
+    "answer": "almost a million"
+   },
+   "5a2ecd6da83784001a7d24ab": {
+    "source": 0,
+    "answer": ""
+   },
+   "5a2ecb43a83784001a7d248b": {
+    "source": 0,
+    "answer": ""
+   },
+   "572667e2f1498d1400e8de90": {
+    "source": 1,
+    "answer": "xenoliths"
+   },
+   "572673f5708984140094c69b": {
+    "source": 1,
+    "answer": "dikes"
+   },
+   "57267947f1498d1400e8e0f0": {
+    "source": 1,
+    "answer": "petrographic microscope"
+   },
+   "5a57f0ea770dc0001aeefee6": {
+    "source": 0,
+    "answer": ""
+   },
+   "5a581adb770dc0001aeefff7": {
+    "source": 0,
+    "answer": ""
+   },
+   "5726d8bd708984140094d35c": {
+    "source": 1,
+    "answer": "ingredients for medicines, tobacco and patent medicines"
+   },
+   "5726e179dd62a815002e93ae": {
+    "source": 1,
+    "answer": "through a pharmacy practice residency and sometimes followed by another residency in a specific area"
+   },
+   "5726f7715951b619008f838d": {
+    "source": 1,
+    "answer": "to avoid absolute powers and reduce conflict of interest"
+   },
+   "5a6ce2ec4eec6b001a80a679": {
+    "source": 0,
+    "answer": ""
+   },
+   "5a6ce1054eec6b001a80a668": {
+    "source": 0,
+    "answer": ""
+   },
+   "572807802ca10214002d9bf8": {
+    "source": 1,
+    "answer": "LeGrande"
+   },
+   "5728d9403acd2414000e001c": {
+    "source": 1,
+    "answer": "if the head of government of a country were to refuse to enforce a decision of that country's highest court"
+   },
+   "5728fd3c3f37b31900477f2e": {
+    "source": 0,
+    "answer": ""
+   },
+   "5a66893ff038b7001ab0bf75": {
+    "source": 0,
+    "answer": ""
+   },
+   "5a665002846392001a1e1ab4": {
+    "source": 0,
+    "answer": ""
+   },
+   "57273d8bf1498d1400e8f4ff": {
+    "source": 1,
+    "answer": "residential and non-residential (commercial/institutional)"
+   },
+   "57274f67708984140094dbf5": {
+    "source": 1,
+    "answer": "preventable financial problems"
+   },
+   "57273d8bf1498d1400e8f500": {
+    "source": 1,
+    "answer": "heavy/highway, heavy civil or heavy engineering"
+   },
+   "5a25e0a9ef59cd001a623d02": {
+    "source": 1,
+    "answer": "malum in se considerations"
+   },
+   "5a25d89aef59cd001a623cfa": {
+    "source": 0,
+    "answer": ""
+   },
+   "5727515f708984140094dc11": {
+    "source": 1,
+    "answer": "South African Schools Act of 1996"
+   },
+   "57274b35f1498d1400e8f5d6": {
+    "source": 1,
+    "answer": "by charging their students tuition fees"
+   },
+   "572758e0f1498d1400e8f6b1": {
+    "source": 1,
+    "answer": "charter status"
+   },
+   "5a678908f038b7001ab0c296": {
+    "source": 0,
+    "answer": ""
+   },
+   "5a67b759f038b7001ab0c43b": {
+    "source": 1,
+    "answer": "the legal form of \"Model C\""
+   },
+   "5727d0f73acd2414000ded13": {
+    "source": 1,
+    "answer": "late 1980s"
+   },
+   "5727d4922ca10214002d977c": {
+    "source": 2,
+    "answer": "semester calendar beginning in early September and ending in mid-May"
+   },
+   "5727afa82ca10214002d93c2": {
+    "source": 1,
+    "answer": "1636"
+   },
+   "5a82325231013a001a3352ba": {
+    "source": 0,
+    "answer": ""
+   },
+   "5a82001531013a001a3350a1": {
+    "source": 1,
+    "answer": "Puritan ministers"
+   },
+   "572821274b864d1900164510": {
+    "source": 1,
+    "answer": "the tallest building in Downtown Jacksonville's skyline"
+   },
+   "572815d9ff5b5019007d9cbf": {
+    "source": 2,
+    "answer": "extension of the Florida East Coast Railway further south"
+   },
+   "57282358ff5b5019007d9ddf": {
+    "source": 1,
+    "answer": "thunderstorms"
+   },
+   "5a1c8d0bb4fb5d00187146be": {
+    "source": 0,
+    "answer": ""
+   },
+   "5a1c883cb4fb5d0018714670": {
+    "source": 0,
+    "answer": ""
+   },
+   "572a2224af94a219006aa826": {
+    "source": 0,
+    "answer": ""
+   },
+   "5727f2714b864d1900164075": {
+    "source": 1,
+    "answer": "gender inequality in education can result in low economic growth and create a poverty trap"
+   },
+   "5729d609af94a219006aa663": {
+    "source": 1,
+    "answer": "the substitution of capital equipment for labor inputs (workers)"
+   },
+   "5ad243a7d7d075001a428a07": {
+    "source": 1,
+    "answer": "differences in value added by different classifications of workers"
+   },
+   "5ad264e2d7d075001a42917d": {
+    "source": 0,
+    "answer": ""
+   },
+   "57284e9fff5b5019007da153": {
+    "source": 0,
+    "answer": ""
+   },
+   "572853e8ff5b5019007da18a": {
+    "source": 1,
+    "answer": "the most rigorous, intense learning experience"
+   },
+   "572843304b864d1900164848": {
+    "source": 0,
+    "answer": ""
+   },
+   "5acf8d4077cf76001a6851f7": {
+    "source": 0,
+    "answer": ""
+   },
+   "5acf808877cf76001a685005": {
+    "source": 0,
+    "answer": ""
+   },
+   "572871bd3acd2414000dfa06": {
+    "source": 1,
+    "answer": "nine"
+   },
+   "57286ead2ca10214002da348": {
+    "source": 1,
+    "answer": "1285"
+   },
+   "572879574b864d1900164a17": {
+    "source": 1,
+    "answer": "Confucian governmental practices and examinations based on the Classics"
+   },
+   "5ad40ac5604f3c001a3fffc7": {
+    "source": 0,
+    "answer": ""
+   },
+   "5ad40d89604f3c001a4000d2": {
+    "source": 0,
+    "answer": ""
+   },
+   "5729f69caf94a219006aa6f9": {
+    "source": 1,
+    "answer": "B cell"
+   },
+   "5728fd206aef05140015494e": {
+    "source": 1,
+    "answer": "lactobacilli"
+   },
+   "5729f69caf94a219006aa6fa": {
+    "source": 1,
+    "answer": "The antigen/antibody complex is taken up by the B cell and processed by proteolysis into peptides."
+   },
+   "5ad4d2d65b96ef001a10a1f8": {
+    "source": 0,
+    "answer": ""
+   },
+   "5ad4ca235b96ef001a10a0b9": {
+    "source": 0,
+    "answer": ""
+   },
+   "572949306aef051400154c6a": {
+    "source": 1,
+    "answer": "0.5–1.4 m"
+   },
+   "57293e983f37b3190047818c": {
+    "source": 1,
+    "answer": "16"
+   },
+   "57294baaaf94a219006aa26d": {
+    "source": 1,
+    "answer": "concurring, smaller assessments of special problems"
+   },
+   "5a3e5697378766001a002598": {
+    "source": 1,
+    "answer": "IPCC's 2001 projection"
+   },
+   "5a3e582e378766001a0025a2": {
+    "source": 0,
+    "answer": ""
+   },
+   "5729727baf94a219006aa43a": {
+    "source": 1,
+    "answer": "public-key cryptography"
+   },
+   "57297a276aef051400154f8b": {
+    "source": 1,
+    "answer": "up to n = 4"
+   },
+   "57299ec43f37b3190047850e": {
+    "source": 1,
+    "answer": "prime ideals"
+   },
+   "5a8930573b2508001a72a504": {
+    "source": 1,
+    "answer": "Lucas–Lehmer"
+   },
+   "5a8929e43b2508001a72a4db": {
+    "source": 0,
+    "answer": ""
+   },
+   "57300580b2c2fd140056874d": {
+    "source": 1,
+    "answer": "Roman times"
+   },
+   "572ff935b2c2fd140056869e": {
+    "source": 1,
+    "answer": "Zaltbommel"
+   },
+   "572ff35f947a6a140053ce66": {
+    "source": 1,
+    "answer": "tourism"
+   },
+   "5ad2a901d7d075001a429e2b": {
+    "source": 0,
+    "answer": ""
+   },
+   "5ad2b3bcd7d075001a429fa6": {
+    "source": 1,
+    "answer": "two"
+   },
+   "572fd47fa23a5019007fca57": {
+    "source": 1,
+    "answer": "Any member"
+   },
+   "572fbf21a23a5019007fc93a": {
+    "source": 0,
+    "answer": ""
+   },
+   "572fdbb004bcaa1900d76dda": {
+    "source": 1,
+    "answer": "Labour"
+   },
+   "5ad0327377cf76001a686e06": {
+    "source": 0,
+    "answer": ""
+   },
+   "5ad025df77cf76001a686ba2": {
+    "source": 1,
+    "answer": "a Scottish Assembly"
+   },
+   "57300137b2c2fd1400568717": {
+    "source": 1,
+    "answer": "Sayyid Abul Ala Maududi"
+   },
+   "572ff760b2c2fd140056867a": {
+    "source": 1,
+    "answer": "democracy"
+   },
+   "573004bf947a6a140053cf59": {
+    "source": 1,
+    "answer": "75%"
+   },
+   "5acfebe477cf76001a6864d8": {
+    "source": 0,
+    "answer": ""
+   },
+   "5acfea0677cf76001a686464": {
+    "source": 1,
+    "answer": "Egypt's premier Mahmud Fami Naqrashi"
+   },
+   "573081c2069b531400832136": {
+    "source": 0,
+    "answer": ""
+   },
+   "5730909d8ab72b1400f9c58b": {
+    "source": 1,
+    "answer": "maps contributing to empire by promoting, assisting, and legitimizing the extension of French and British power into West Africa"
+   },
+   "5730b255396df919000962b0": {
+    "source": 2,
+    "answer": "the People’s Republic of China"
+   },
+   "5ad02e8277cf76001a686d50": {
+    "source": 0,
+    "answer": ""
+   },
+   "5ad02aff77cf76001a686c80": {
+    "source": 2,
+    "answer": "the West"
+   },
+   "573383d0d058e614000b5c39": {
+    "source": 1,
+    "answer": "February 2011"
+   },
+   "57337ea24776f41900660bd2": {
+    "source": 1,
+    "answer": "34%"
+   },
+   "5733647e4776f419006609af": {
+    "source": 1,
+    "answer": "Pawiak"
+   },
+   "5ad5071f5b96ef001a10aa3a": {
+    "source": 1,
+    "answer": "since at least the mid-14th century"
+   },
+   "5ad508665b96ef001a10aa68": {
+    "source": 1,
+    "answer": "Frédéric Chopin"
+   },
+   "57340b1bd058e614000b6869": {
+    "source": 1,
+    "answer": "King George III"
+   },
+   "5733fb7bd058e614000b66ff": {
+    "source": 1,
+    "answer": "Major General James Abercrombie"
+   },
+   "5733d7cbd058e614000b63ae": {
+    "source": 1,
+    "answer": "Iroquois rule"
+   },
+   "5ad3a839604f3c001a3feaf3": {
+    "source": 0,
+    "answer": ""
+   },
+   "5ad3a342604f3c001a3fea59": {
+    "source": 0,
+    "answer": ""
+   },
+   "57376c50c3c5551400e51ed0": {
+    "source": 1,
+    "answer": "orthogonal components"
+   },
+   "5737a84dc3c5551400e51f5b": {
+    "source": 1,
+    "answer": "friction"
+   },
+   "5737958b1c456719005744c3": {
+    "source": 1,
+    "answer": "the repulsion of like charges under the influence of the electromagnetic force"
+   },
+   "5ad28614d7d075001a4298c1": {
+    "source": 1,
+    "answer": "Pauli repulsion"
+   },
+   "5ad26c15d7d075001a42937f": {
+    "source": 1,
+    "answer": "Galileo"
+   }
+  },
+  "large/precise": {
+   "572a07c11d046914007796d5": {
+    "source": 1,
+    "answer": "remote sensing",
+    "verified": false
+   },
+   "5729e500af94a219006aa6b8": {
+    "source": 1,
+    "answer": "last glacial maximum",
+    "verified": true
+   },
+   "5728349dff5b5019007d9eff": {
+    "source": 1,
+    "answer": "The Amazon rainforest",
+    "verified": true
+   },
+   "5a0c98fef5590b0018dab49d": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5a0c7cb3f5590b0018dab429": {
+    "source": 1,
+    "answer": "a product of indigenous soil management",
+    "verified": false
+   },
+   "572648e8dd62a815002e8077": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "572647d0708984140094c14b": {
+    "source": 1,
+    "answer": "mesoglea",
+    "verified": true
+   },
+   "5726431d271a42140099d7f6": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5a835482e60761001a2eb598": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5a839ccfe60761001a2eb823": {
+    "source": 2,
+    "answer": "505",
+    "verified": false
+   },
+   "5725d42a89a1e219009abf5a": {
+    "source": 1,
+    "answer": "Madera",
+    "verified": true
+   },
+   "5725f8f5ec44d21400f3d7b1": {
+    "source": 2,
+    "answer": "68,511",
+    "verified": true
+   },
+   "5725cfd0271a42140099d228": {
+    "source": 1,
+    "answer": "47",
+    "verified": true
+   },
+   "5a7b05cd21c2de001afe9cda": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5a7b079b21c2de001afe9cf9": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "572629c6271a42140099d6a4": {
+    "source": 1,
+    "answer": "packet switching",
+    "verified": true
+   },
+   "572629c6271a42140099d6a6": {
+    "source": 1,
+    "answer": "in the ARPANET",
+    "verified": false
+   },
+   "57263fd138643c19005ad37e": {
+    "source": 1,
+    "answer": "to turn the business around",
+    "verified": false
+   },
+   "5a605197eae51e001ab14d0e": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5a668172f038b7001ab0bef8": {
+    "source": 1,
+    "answer": "destination address, source address, and port numbers",
+    "verified": true
+   },
+   "5726559edd62a815002e81c9": {
+    "source": 1,
+    "answer": "by the end of 1350",
+    "verified": false
+   },
+   "5726542ff1498d1400e8dc29": {
+    "source": 1,
+    "answer": "half",
+    "verified": false
+   },
+   "572654e2708984140094c2b9": {
+    "source": 1,
+    "answer": "almost a million",
+    "verified": true
+   },
+   "5a2ecd6da83784001a7d24ab": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5a2ecb43a83784001a7d248b": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "572667e2f1498d1400e8de90": {
+    "source": 1,
+    "answer": "xenoliths",
+    "verified": true
+   },
+   "572673f5708984140094c69b": {
+    "source": 1,
+    "answer": "dikes",
+    "verified": true
+   },
+   "57267947f1498d1400e8e0f0": {
+    "source": 1,
+    "answer": "petrographic microscope",
+    "verified": true
+   },
+   "5a57f0ea770dc0001aeefee6": {
+    "source": 1,
+    "answer": "uncertainties of fossilization, the localization of fossil types due to lateral changes in habitat (facies change in sedimentary strata), and that not all fossils may be found globally at the same time",
+    "verified": true
+   },
+   "5a581adb770dc0001aeefff7": {
+    "source": 1,
+    "answer": "that the Indian subcontinent was once a sea",
+    "verified": true
+   },
+   "5726d8bd708984140094d35c": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5726e179dd62a815002e93ae": {
+    "source": 1,
+    "answer": "through a pharmacy practice residency and sometimes followed by another residency in a specific area",
+    "verified": true
+   },
+   "5726f7715951b619008f838d": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5a6ce2ec4eec6b001a80a679": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5a6ce1054eec6b001a80a668": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "572807802ca10214002d9bf8": {
+    "source": 1,
+    "answer": "LeGrande",
+    "verified": true
+   },
+   "5728d9403acd2414000e001c": {
+    "source": 1,
+    "answer": "if the head of government of a country were to refuse to enforce a decision of that country's highest court, it would not be civil disobedience, since the head of government would be acting in her or his capacity as public official rather than private citizen",
+    "verified": true
+   },
+   "5728fd3c3f37b31900477f2e": {
+    "source": 2,
+    "answer": "The Presiding Officer",
+    "verified": false
+   },
+   "5a66893ff038b7001ab0bf75": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5a665002846392001a1e1ab4": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "57273d8bf1498d1400e8f4ff": {
+    "source": 1,
+    "answer": "residential and non-residential (commercial/institutional)",
+    "verified": true
+   },
+   "57274f67708984140094dbf5": {
+    "source": 1,
+    "answer": "preventable financial problems",
+    "verified": true
+   },
+   "57273d8bf1498d1400e8f500": {
+    "source": 1,
+    "answer": "heavy/highway, heavy civil or heavy engineering",
+    "verified": true
+   },
+   "5a25e0a9ef59cd001a623d02": {
+    "source": 1,
+    "answer": "malum in se considerations",
+    "verified": false
+   },
+   "5a25d89aef59cd001a623cfa": {
+    "source": 1,
+    "answer": "mortgage bankers, accountants, and cost engineers",
+    "verified": false
+   },
+   "5727515f708984140094dc11": {
+    "source": 1,
+    "answer": "The South African Schools Act of 1996",
+    "verified": true
+   },
+   "57274b35f1498d1400e8f5d6": {
+    "source": 1,
+    "answer": "by charging their students tuition fees",
+    "verified": true
+   },
+   "572758e0f1498d1400e8f6b1": {
+    "source": 1,
+    "answer": "charter status",
+    "verified": true
+   },
+   "5a678908f038b7001ab0c296": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5a67b759f038b7001ab0c43b": {
+    "source": 1,
+    "answer": "the legal form of \"Model C\"",
+    "verified": false
+   },
+   "5727d0f73acd2414000ded13": {
+    "source": 1,
+    "answer": "late 1980s",
+    "verified": true
+   },
+   "5727d4922ca10214002d977c": {
+    "source": 2,
+    "answer": "semester calendar beginning in early September and ending in mid-May",
+    "verified": false
+   },
+   "5727afa82ca10214002d93c2": {
+    "source": 1,
+    "answer": "1636",
+    "verified": true
+   },
+   "5a82325231013a001a3352ba": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5a82001531013a001a3350a1": {
+    "source": 1,
+    "answer": "Puritan ministers",
+    "verified": false
+   },
+   "572821274b864d1900164510": {
+    "source": 1,
+    "answer": "the tallest building in Downtown Jacksonville's skyline",
+    "verified": false
+   },
+   "572815d9ff5b5019007d9cbf": {
+    "source": 1,
+    "answer": "extension of the Florida East Coast Railway further south",
+    "verified": false
+   },
+   "57282358ff5b5019007d9ddf": {
+    "source": 1,
+    "answer": "thunderstorms",
+    "verified": true
+   },
+   "5a1c8d0bb4fb5d00187146be": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5a1c883cb4fb5d0018714670": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "572a2224af94a219006aa826": {
+    "source": 1,
+    "answer": "prevents people from going to work for fear of their lives",
+    "verified": true
+   },
+   "5727f2714b864d1900164075": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5729d609af94a219006aa663": {
+    "source": 1,
+    "answer": "the substitution of capital equipment for labor inputs",
+    "verified": false
+   },
+   "5ad243a7d7d075001a428a07": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5ad264e2d7d075001a42917d": {
+    "source": 1,
+    "answer": "reduced consumer demand",
+    "verified": true
+   },
+   "57284e9fff5b5019007da153": {
+    "source": 1,
+    "answer": "Renmin University",
+    "verified": false
+   },
+   "572853e8ff5b5019007da18a": {
+    "source": 1,
+    "answer": "the most rigorous, intense learning experience",
+    "verified": true
+   },
+   "572843304b864d1900164848": {
+    "source": 1,
+    "answer": "Des Moines College, Kalamazoo College, Butler University, and Stetson University",
+    "verified": false
+   },
+   "5acf8d4077cf76001a6851f7": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5acf808877cf76001a685005": {
+    "source": 1,
+    "answer": "many changes",
+    "verified": false
+   },
+   "572871bd3acd2414000dfa06": {
+    "source": 1,
+    "answer": "nine",
+    "verified": false
+   },
+   "57286ead2ca10214002da348": {
+    "source": 1,
+    "answer": "1285",
+    "verified": true
+   },
+   "572879574b864d1900164a17": {
+    "source": 1,
+    "answer": "Confucian governmental practices and examinations based on the Classics",
+    "verified": true
+   },
+   "5ad40ac5604f3c001a3fffc7": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5ad40d89604f3c001a4000d2": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5729f69caf94a219006aa6f9": {
+    "source": 1,
+    "answer": "B cell",
+    "verified": true
+   },
+   "5728fd206aef05140015494e": {
+    "source": 1,
+    "answer": "lactobacilli",
+    "verified": true
+   },
+   "5729f69caf94a219006aa6fa": {
+    "source": 1,
+    "answer": "proteolysis",
+    "verified": true
+   },
+   "5ad4d2d65b96ef001a10a1f8": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5ad4ca235b96ef001a10a0b9": {
+    "source": 1,
+    "answer": "by the activity of digestive enzymes or following a respiratory burst that releases free radicals into the phagolysosome",
+    "verified": true
+   },
+   "572949306aef051400154c6a": {
+    "source": 1,
+    "answer": "0.5–1.4 m",
+    "verified": true
+   },
+   "57293e983f37b3190047818c": {
+    "source": 1,
+    "answer": "16",
+    "verified": true
+   },
+   "57294baaaf94a219006aa26d": {
+    "source": 1,
+    "answer": "concurring, smaller assessments of special problems instead of the large scale approach",
+    "verified": false
+   },
+   "5a3e5697378766001a002598": {
+    "source": 1,
+    "answer": "IPCC's 2001 projection",
+    "verified": false
+   },
+   "5a3e582e378766001a0025a2": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5729727baf94a219006aa43a": {
+    "source": 1,
+    "answer": "public-key cryptography",
+    "verified": true
+   },
+   "57297a276aef051400154f8b": {
+    "source": 1,
+    "answer": "Fermat conjectured that all numbers of the form 22n + 1 are prime and he verified this up to n = 4",
+    "verified": false
+   },
+   "57299ec43f37b3190047850e": {
+    "source": 1,
+    "answer": "prime ideals",
+    "verified": true
+   },
+   "5a8930573b2508001a72a504": {
+    "source": 1,
+    "answer": "Lucas–Lehmer",
+    "verified": true
+   },
+   "5a8929e43b2508001a72a4db": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "57300580b2c2fd140056874d": {
+    "source": 1,
+    "answer": "Since ~3000 yr BP",
+    "verified": true
+   },
+   "572ff935b2c2fd140056869e": {
+    "source": 1,
+    "answer": "Zaltbommel",
+    "verified": true
+   },
+   "572ff35f947a6a140053ce66": {
+    "source": 1,
+    "answer": "tourism",
+    "verified": true
+   },
+   "5ad2a901d7d075001a429e2b": {
+    "source": 1,
+    "answer": "three",
+    "verified": false
+   },
+   "5ad2b3bcd7d075001a429fa6": {
+    "source": 1,
+    "answer": "two",
+    "verified": true
+   },
+   "572fd47fa23a5019007fca57": {
+    "source": 1,
+    "answer": "Any member",
+    "verified": true
+   },
+   "572fbf21a23a5019007fc93a": {
+    "source": 1,
+    "answer": "the Queen",
+    "verified": true
+   },
+   "572fdbb004bcaa1900d76dda": {
+    "source": 1,
+    "answer": "Labour",
+    "verified": true
+   },
+   "5ad0327377cf76001a686e06": {
+    "source": 1,
+    "answer": "backbenchers",
+    "verified": false
+   },
+   "5ad025df77cf76001a686ba2": {
+    "source": 1,
+    "answer": "a Scottish Assembly",
+    "verified": false
+   },
+   "57300137b2c2fd1400568717": {
+    "source": 1,
+    "answer": "Sayyid Abul Ala Maududi",
+    "verified": true
+   },
+   "572ff760b2c2fd140056867a": {
+    "source": 1,
+    "answer": "democracy",
+    "verified": true
+   },
+   "573004bf947a6a140053cf59": {
+    "source": 1,
+    "answer": "75%",
+    "verified": true
+   },
+   "5acfebe477cf76001a6864d8": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5acfea0677cf76001a686464": {
+    "source": 1,
+    "answer": "Mahmud Fami Naqrashi",
+    "verified": true
+   },
+   "573081c2069b531400832136": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5730909d8ab72b1400f9c58b": {
+    "source": 1,
+    "answer": "the use of blank space to denote unknown or unexplored territory",
+    "verified": false
+   },
+   "5730b255396df919000962b0": {
+    "source": 1,
+    "answer": "The Soviet Union and the People’s Republic of China",
+    "verified": true
+   },
+   "5ad02e8277cf76001a686d50": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5ad02aff77cf76001a686c80": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "573383d0d058e614000b5c39": {
+    "source": 1,
+    "answer": "February 2011",
+    "verified": true
+   },
+   "57337ea24776f41900660bd2": {
+    "source": 1,
+    "answer": "34%",
+    "verified": true
+   },
+   "5733647e4776f419006609af": {
+    "source": 1,
+    "answer": "Pawiak",
+    "verified": false
+   },
+   "5ad5071f5b96ef001a10aa3a": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5ad508665b96ef001a10aa68": {
+    "source": 1,
+    "answer": "Maria Skłodowska-Curie",
+    "verified": false
+   },
+   "57340b1bd058e614000b6869": {
+    "source": 1,
+    "answer": "King George III",
+    "verified": true
+   },
+   "5733fb7bd058e614000b66ff": {
+    "source": 1,
+    "answer": "Major General James Abercrombie",
+    "verified": true
+   },
+   "5733d7cbd058e614000b63ae": {
+    "source": 1,
+    "answer": "native tribes",
+    "verified": false
+   },
+   "5ad3a839604f3c001a3feaf3": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5ad3a342604f3c001a3fea59": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "57376c50c3c5551400e51ed0": {
+    "source": 1,
+    "answer": "orthogonal components",
+    "verified": true
+   },
+   "5737a84dc3c5551400e51f5b": {
+    "source": 0,
+    "answer": "",
+    "verified": false
+   },
+   "5737958b1c456719005744c3": {
+    "source": 1,
+    "answer": "the repulsion of like charges under the influence of the electromagnetic force",
+    "verified": true
+   },
+   "5ad28614d7d075001a4298c1": {
+    "source": 1,
+    "answer": "Pauli repulsion",
+    "verified": true
+   },
+   "5ad26c15d7d075001a42937f": {
+    "source": 1,
+    "answer": "Galileo",
+    "verified": true
+   }
+  }
+ }
+}

@@ -1,5 +1,6 @@
 """Bounded, evidence-first research workflow."""
 import argparse
+import os
 import json
 import re
 import subprocess
@@ -170,7 +171,9 @@ class Workflow:
                 model = ""
         output["queries"] = queries
         retrieval = data.get("retrieval", "bm25")
-        if retrieval not in ("bm25", "hybrid", "rerank", "cross"):
+        if short and retrieval == "rerank" and re.search(r"[一-鿿]", query):
+            retrieval = "anchored"
+        if retrieval not in ("bm25", "hybrid", "rerank", "cross", "anchored"):
             raise ValueError("Unknown retrieval mode")
         scope = data.get("scope", "")
         hits = None
@@ -217,15 +220,26 @@ class Workflow:
         if data.get("signatures") is not None:
             output["weights"] = self.call("weightlens", {}, lambda: check_weights(data["signatures"]))
         if short and hits:
-            from short_qa import extract_answer, grounded
+            from short_qa import extract_answer, grounded, verify_support
             contexts = [hit["text"] for hit in hits[:2]]
             try:
-                result = self.call("extract", {}, lambda: extract_answer(query, contexts))
+                strict = data.get("strict_qa")
+                if strict is None:
+                    strict = (os.getenv("PAPERMIND_MODEL") == "q3.gguf"
+                              and not re.search(r"[一-鿿]", query))
+                if type(strict) is not bool:
+                    raise ValueError("strict_qa must be a boolean")
+                result = self.call("extract", {"strict": strict},
+                                   lambda: extract_answer(query, contexts, precise=strict))
+                if strict and grounded(result, contexts):
+                    approved = self.call("support", {}, lambda: verify_support(query, contexts, result))
+                    if not approved:
+                        result = {"source": 0, "answer": ""}
             except errors:
                 output["warnings"].append("本地模型调用失败，请检查 llama-server 服务。")
                 output["markdown"] = report_md(output)
                 return output
-            output["mode"] = "证据短答"
+            output["mode"] = "证据短答 · 二次核验" if strict else "证据短答"
             if grounded(result, contexts):
                 position = result["source"]
                 answer = result["answer"].strip()

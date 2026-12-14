@@ -16,6 +16,7 @@ STRING = {"type": "string"}
 INDEX = {"type": "integer", "minimum": 1}
 FINDINGS = obj(items=array(obj(source=INDEX, quote=STRING, claim=STRING)))
 SCHEMAS = {
+    "Support": obj(supported={"type": "boolean"}),
     "Evidence": obj(source={"type": "integer", "minimum": 0, "maximum": 2}, answer=STRING),
     "Extract": obj(answer=STRING, source={"type": "integer", "minimum": 0, "maximum": 2}),
            "Planner": obj(queries=array(STRING)), "Reader": FINDINGS, "Writer": FINDINGS,

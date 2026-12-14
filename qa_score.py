@@ -48,7 +48,10 @@ def summary(rows):
         return dict(numerator=round(sum(r[key] for r in group), 6), denominator=len(group),
                     rate=round(sum(r[key] for r in group) / len(group), 6) if group else None)
 
-    return {"exact_match": ratio(rows, "exact"), "token_f1": ratio(rows, "f1"),
+    stats = {"exact_match": ratio(rows, "exact")}
+    if rows and "f1" in rows[0]:
+        stats["token_f1"] = ratio(rows, "f1")
+    return {**stats,
             "answerable_em": ratio(yes, "exact"), "coverage": ratio(rows, "emitted"),
             "answerable_coverage": ratio(yes, "emitted"),
             "citation_gold_passage": ratio(outputs, "gold_source"),

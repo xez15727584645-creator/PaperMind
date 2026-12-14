@@ -1,3 +1,4 @@
+param([switch]$SmallModel)
 $ErrorActionPreference = "Stop"
 Set-Location -LiteralPath $PSScriptRoot
 $python = Join-Path $PSScriptRoot ".venv/Scripts/python.exe"
@@ -12,9 +13,14 @@ if (!(Test-Path $python)) {
 }
 & $python -m pip install -r requirements-neural.txt --disable-pip-version-check
 if ($LASTEXITCODE) { throw "Dependency installation failed" }
-& $python fetch_models.py --qwen
+$modelName = if ($SmallModel) { "qwen.gguf" } else { "q3.gguf" }
+$downloadFlag = if ($SmallModel) { "--qwen" } else { "--qwen3" }
+& $python fetch_models.py $downloadFlag
 if ($LASTEXITCODE) { throw "Model download failed" }
 $binary = "reports/engine/llama-server.exe"
+if (Test-Path "reports/gpu/llama-server.exe") {
+    $binary = "reports/gpu/llama-server.exe"
+}
 if (!(Test-Path $binary)) {
     $url = "https://github.com/ggml-org/llama.cpp/releases/download/b13171/llama-b13171-bin-win-cpu-x64.zip"
     curl.exe -fsSL --retry 3 $url -o reports/engine.zip
@@ -24,7 +30,8 @@ if (!(Test-Path $binary)) {
     }
     Expand-Archive -LiteralPath reports/engine.zip -DestinationPath reports/engine -Force
 }
-$process = Start-Process -FilePath $binary -ArgumentList "-m reports/models/qwen.gguf --host 127.0.0.1 --port 18765 -c 8192 -t 4 -np 1" -WindowStyle Hidden -PassThru
+$process = Start-Process -FilePath $binary -ArgumentList "-m reports/models/$modelName --alias $modelName --host 127.0.0.1 --port 18765 -c 8192 -t 4 -np 1" -WindowStyle Hidden -PassThru
+$previousModel = $env:PAPERMIND_MODEL
 try {
     $ready = $false
     for ($i = 0; $i -lt 60; $i++) {
@@ -36,8 +43,10 @@ try {
     }
     if (!$ready) { throw "Model startup timed out" }
     Write-Host "http://127.0.0.1:8765 - select local-gguf and rerank"
+    $env:PAPERMIND_MODEL = $modelName
     & $python app.py
     if ($LASTEXITCODE) { throw "PaperMind could not start" }
 } finally {
+    $env:PAPERMIND_MODEL = $previousModel
     if (!$process.HasExited) { $process.Kill() }
 }
