@@ -1,0 +1,6 @@
+{
+  "base": {"accuracy": 0.82, "latency_ms": 24},
+  "fast": {"accuracy": 0.81, "latency_ms": 12},
+  "large": {"accuracy": 0.91, "latency_ms": 50},
+  "lite": {"accuracy": 0.86, "latency_ms": 18}
+}

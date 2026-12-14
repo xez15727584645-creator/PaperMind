@@ -1,28 +1,51 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PaperMind · 文献检索</title>
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PaperMind Research Agent</title>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#19362e;background:#f6f6f0;font:15px/1.7 system-ui}
-main{max-width:1000px;margin:auto;padding:4vw}header,form,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-h1{font: bold 36px Georgia;margin-right:auto}button,input,select,.btn{font:inherit;border:1px solid #ced7cb;border-radius:8px;background:white;padding:9px 14px;max-width:100%;color:inherit}
-button,.btn{cursor:pointer}button:hover,.btn:hover{border-color:#147559}
-.primary{background:#16644f;color:white}#query{flex:1;min-width:200px}
-article{background:white;padding:22px;border:1px solid #dedfd7;margin:14px 0;border-radius:12px;overflow-wrap:anywhere}
-a{color:#16644f;font-weight:bold}nav{margin:14px 0}small,#status{color:#586e63}
-#answer{white-space:pre-wrap;background:#e4eee2;padding:16px}#answer:empty{display:none}
-</style><main><header><h1>PaperMind</h1><small>本地文献库</small>
-<label class="btn primary">＋ 导入论文<input hidden id="files" type="file" multiple accept=".pdf,.txt,.md"></label></header>
-<nav><select id="scope"></select><button id="remove">删除所选</button><button id="save" disabled>导出证据 Markdown</button></nav>
-<form id="form"><input id="query" required placeholder="输入关键词或问题"><button class="primary">检索原文</button></form>
-<details><summary>本机 Ollama 问答（可选）</summary><input id="model" placeholder="已安装的模型名"><small> 填写后同时生成回答，逐字核对引文。请自行核实推论。</small></details>
-<p id="status" role="status"></p><div id="answer"></div><section id="results"></section></main>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f8;color:#19293d;font:15px/1.65 system-ui}
+main{max-width:1140px;margin:auto;padding:28px 4vw}header,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding-bottom:22px;border-bottom:1px solid #dae0e6}header strong{font:700 28px Georgia;margin-right:auto}
+h1{font-size:28px;letter-spacing:-1px;margin:26px 0 14px}h2{font-size:18px;margin:0 0 12px}
+button,.btn,input,select,textarea{font:inherit;border:1px solid #d1dae5;background:white;border-radius:8px;padding:8px 12px;color:inherit;max-width:100%}
+button,.btn,summary{cursor:pointer}button:hover,.btn:hover{border-color:#146d61}
+button:disabled{opacity:.5;cursor:default}.primary{color:white;background:#126b60;border-color:#126b60}
+textarea{width:100%;resize:vertical}#scope{flex:1;min-width:150px}
+.panel,article{padding:20px;background:white;border:1px solid #dfe5ea;border-radius:12px;margin-bottom:14px}
+nav{margin:12px 0}details{margin:14px 0}small,#status{color:#52677a}a{color:#126b60}
+#answer,pre{white-space:pre-wrap;overflow-wrap:anywhere}#answer:not(:empty){background:#e1f2ec;padding:20px;border-radius:10px;margin-bottom:16px}
+article{overflow-wrap:anywhere}article a{font-weight:600}pre{font-size:13px}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:20px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+</style>
+<main><header><strong>PaperMind <span style="color:#126b60">Research Agent</span></strong>
+<button id="demo">用示例试跑</button><label class="btn primary">导入文献<input hidden id="files" type="file" multiple accept=".pdf,.txt,.md"></label></header>
+<h1>研究工作台</h1>
+<div class="grid"><div><div class="panel">
+<nav><select id="scope" aria-label="文献范围"></select><button id="remove">移除文献</button></nav>
+<form id="form"><textarea required rows="3" id="query" maxlength="600" placeholder="输入研究问题，或直接输入英文关键词"></textarea>
+<div class="row"><button id="submit" class="primary">生成研究报告</button><button type="submit" value="search">仅检索</button></div>
+</form>
+<details><summary>模型与检索来源</summary>
+<p><input id="model" placeholder="本机 Ollama 模型名"> <small>留空时仅提取原文</small></p>
+<label><input type="checkbox" id="online"> 将问题发送到 Crossref 查找候选文献</label>
+</details>
+<details><summary>实验筛选与来源审计</summary>
+<label>实验 JSON <input type="file" id="runs" accept=".json"></label>
+<p class="row"><input id="score" value="accuracy" aria-label="最大化指标"><input id="cost" value="latency_ms" aria-label="约束指标">
+<label>上限 <input type="number" id="limit" value="20" step="any"></label><input id="baseline" placeholder="基线实验名（可选）"></p>
+<label>原始文献记录 JSON <input type="file" id="records" accept=".json"></label><p><label>权重形状对照 JSON <input type="file" id="signatures" accept=".json"></label></p></details>
+</div><p id="status" role="status"></p><div id="answer"></div><section id="results"></section></div>
+<aside><section class="panel"><h2>研究记录</h2>
+<div class="row"><button id="save" disabled>导出报告</button><button id="trace" disabled>下载轨迹</button></div>
+<div id="steps"><p>运行后可查看检索词、工具调用与耗时。</p></div></section>
+<section class="panel"><h2>核对结果</h2><div id="diagnostics">候选文献、元数据冲突及实验比较将在这里显示。</div></section></aside></div></main>
 <script>
 const el=id=>document.getElementById(id)
-let report='',version=0
+let report='',version=0,events=[]
 function reset(){
   version++
-  el('results').replaceChildren()
-  el('answer').textContent=''
-  el('save').disabled=true
+  for(const id of ['results','answer','steps','diagnostics'])el(id).replaceChildren()
+  el('save').disabled=el('trace').disabled=true
 }
 async function api(path,body){
   const res=await fetch(path,body?{method:'POST',body}:{}), data=await res.json()
@@ -58,35 +81,80 @@ el('remove').onclick=async()=>{
     await refresh()
   }
 }
-el('form').onsubmit=async e=>{
-  e.preventDefault()
+function show(target,text){
+  const p=document.createElement('p')
+  p.textContent=text
+  el(target).append(p)
+}
+async function readJSON(id){
+  const file=el(id).files[0]
+  return file?JSON.parse(await file.text()):undefined
+}
+async function run(demo,search){
   reset()
-  const query=el('query').value, request=version
-  el('status').textContent='检索中…'
-  const r=await api('/search',JSON.stringify({query,scope:el('scope').value,model:el('model').value.trim()}))
+  const request=version
+  const query=el('query').value
+  el('status').textContent='处理中，请稍候…'
+  let path='/demo',data={}
+  if(!demo){
+    path=search?'/search':'/research'
+    data={query,scope:el('scope').value}
+    if(!search){
+      data.model=el('model').value.trim()
+      data.online=el('online').checked
+      data.runs=await readJSON('runs')
+      data.signatures=await readJSON('signatures')
+      data.records=await readJSON('records')
+      data.baseline=el('baseline').value
+      data.constraints={score:el('score').value,cost:el('cost').value,limit:Number(el('limit').value)}
+    }
+  }
+  const r=await api(path,JSON.stringify(data))
   if(request!==version)return
-  el('status').textContent=r.warning||(r.hits.length?'显示 '+r.hits.length+' 条证据':'没有匹配原文，请换用论文中的关键词')
-  if(r.items)el('answer').textContent=r.items.map(i=>i.answer+' ['+i.source+']\n“'+i.quote+'”').join('\n\n')||'未找到可核对的模型引文'
-  report='# '+query+'\n\n'+el('answer').textContent
+  if(demo)el('query').value=r.query
+  el('status').textContent=(demo?'合成样例 · ':'')+(r.mode||'本地检索')+' · '+r.hits.length+' 条原文'
+  for(const warning of r.warnings||[])show('status',warning)
+  if(!r.hits.length)show('answer','没有匹配的本地原文。请换用论文中的关键词。')
+  for(const item of r.claims||[])show('answer',item.claim+' ['+item.source+']\n“'+item.quote+'”')
+  report=r.markdown||'# '+query
   r.hits.forEach((hit,index)=>{
-    const card=document.createElement('article'), link=document.createElement('a'), p=document.createElement('p')
-    link.href='/file/'+hit.id+'#page='+hit.page
-    link.target='_blank'
-    link.rel='noopener'
+    const card=document.createElement('article'), link=document.createElement(demo?'strong':'a')
+    if(!demo){
+      link.href='/file/'+hit.id+'#page='+hit.page
+      link.target='_blank'
+      link.rel='noopener'
+    }
     link.textContent='['+(index+1)+'] '+hit.name+' · 第 '+hit.page+' 页 · 段 '+hit.para
+    const p=document.createElement('p')
     p.textContent=hit.text
     card.append(link,p,'BM25 '+hit.score)
     el('results').append(card)
-    report+='\n\n## '+link.textContent+'\n\n> '+hit.text
+    if(!r.markdown)report+='\n\n## '+link.textContent+'\n\n> '+hit.text
   })
-  el('save').disabled=!r.hits.length
+  if(r.queries)show('steps','检索词 · '+r.queries.join(' / '))
+  events=r.trace||[]
+  for(const e of events)show('steps',e.tool+' · '+e.status+' · '+e.ms+' ms')
+  if(r.experiment)show('diagnostics','符合约束的最优实验 · '+(r.experiment.winner||'无'))
+  if(r.audit)show('diagnostics','来源记录 '+r.audit.raw_count+' 条 · 重复 DOI 组 '+r.audit.duplicate_groups.length)
+  for(const doc of r.references||[])show('diagnostics',[doc.title,doc.doi].filter(Boolean).join(' · '))
+  if(r.audit){
+    const pre=document.createElement('pre')
+    pre.textContent=JSON.stringify({audit:r.audit,experiment:r.experiment,weights:r.weights},null,2)
+    el('diagnostics').append(pre)
+  }
+  el('save').disabled=false
+  el('trace').disabled=!events.length
 }
-el('save').onclick=()=>{
+el('form').onsubmit=e=>{e.preventDefault();run(false,e.submitter?.value==='search')}
+el('demo').onclick=()=>run(true,false)
+function download(text,name){
   const a=document.createElement('a')
-  a.href=URL.createObjectURL(new Blob([report],{type:'text/markdown'}))
-  a.download='evidence.md'
+  a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}))
+  a.download=name
   a.click()
   setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
+el('save').onclick=()=>download(report,'research.md')
+el('trace').onclick=()=>download(events.map(e=>JSON.stringify(e)).join('\n')+'\n','trace.jsonl')
 refresh()
 </script></html>

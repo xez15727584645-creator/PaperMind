@@ -1,0 +1,32 @@
+{
+  "max_ms": 15000,
+  "steps": [
+    {
+      "tool": "retrieve",
+      "args": {
+        "queries": [
+          "终点误差 FDE"
+        ]
+      }
+    },
+    {
+      "tool": "audit",
+      "args": {}
+    },
+    {
+      "tool": "best_under",
+      "args": {
+        "score": "accuracy",
+        "cost": "latency_ms",
+        "limit": 20
+      }
+    },
+    {
+      "tool": "compare_runs",
+      "args": {
+        "baseline": "base",
+        "candidate": "lite"
+      }
+    }
+  ]
+}

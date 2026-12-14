@@ -1,0 +1,37 @@
+{
+  "query": "终点误差 FDE",
+  "records": [
+    {
+      "title": "Synthetic metric guide",
+      "source": "sample A",
+      "doi": "10.9999/demo",
+      "published_date": "2024"
+    },
+    {
+      "title": "Synthetic metric guide",
+      "source": "sample B",
+      "doi": "https://doi.org/10.9999/DEMO",
+      "published_date": "2025"
+    }
+  ],
+  "runs": {
+    "base": {
+      "accuracy": 0.82,
+      "latency_ms": 24
+    },
+    "lite": {
+      "accuracy": 0.86,
+      "latency_ms": 18
+    },
+    "large": {
+      "accuracy": 0.91,
+      "latency_ms": 50
+    }
+  },
+  "constraints": {
+    "score": "accuracy",
+    "cost": "latency_ms",
+    "limit": 20
+  },
+  "baseline": "base"
+}

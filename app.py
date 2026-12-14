@@ -1,5 +1,7 @@
 from pathlib import Path
 import hashlib
+import tempfile
+from research import Workflow
 from contextlib import contextmanager
 import json
 import re
@@ -152,6 +154,14 @@ class Handler(BaseHTTPRequestHandler):
             if self.path.startswith("/add/"):
                 return self.send(lib.add(Path(unquote(self.path[5:])).name, raw))
             data = json.loads(raw)
+            if self.path == "/research":
+                return self.send(Workflow(lib).run(data))
+            if self.path == "/demo":
+                with tempfile.TemporaryDirectory() as folder:
+                    example = Library(Path(folder) / "demo.db")
+                    example.add("notes.md", (ROOT / "demo/notes.md").read_bytes())
+                    task = json.loads((ROOT / "demo/task.json").read_text(encoding="utf8"))
+                    return self.send(Workflow(example).run(task))
             if self.path == "/remove":
                 with lib.connect() as db:
                     db.execute("DELETE FROM docs WHERE id=?", (data["id"],))

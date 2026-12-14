@@ -1,23 +1,63 @@
-# PaperMind | 本地论文证据库
+# PaperMind Research Agent
 
-导入 PDF、Markdown、TXT → 双语 BM25 检索 → 查看原文页码 → 导出 Markdown 证据。可选用本机 Ollama 生成带逐字引文的回答。
+[![research checks](https://github.com/xez15727584645-creator/PaperMind/actions/workflows/check.yml/badge.svg)](https://github.com/xez15727584645-creator/PaperMind/actions/workflows/check.yml)
 
-## Quick start · Python 3.10+
+从本地论文查找证据，检查跨来源记录，按预算对比模型实验，生成可追溯的 Markdown 报告。支持中文和英文，在浏览器或命令行运行。
+
+**Local-first research assistant** with a bounded four-role Ollama workflow, citation checks, a stdio MCP experiment service and replayable trace assertions.
+
+![PaperMind browser demo on synthetic data](docs/workbench.png)
+
+## 两分钟试跑
+
+使用 Python 3.10+，在仓库根目录运行：
 
     python -m pip install -r requirements.txt
     python app.py
 
-打开 http://127.0.0.1:8765 ，导入 demo/notes.md，搜索「终点误差」或「视频划分」。导入带文本层的 PDF 后，点击结果可在浏览器中定位到原文件物理页。单文件 32 MiB 以内，使用可信文件。扫描件需先 OCR。SQLite 存在用户目录 .papermind/library.db，删除库中文献也会删除对应索引。
+打开 [本地工作台](http://127.0.0.1:8765) → 点击「用示例试跑」。示例使用独立临时库。合成案例中，同一 DOI 对应两个年份；延迟上限 20 ms 时选中 lite，相对 base 的延迟降低 6 ms。点击「导出报告」或「下载轨迹」保存结果。
 
-可在问答栏填写本机已安装的 Ollama 模型名。查询和前五条片段交给 localhost:11434，服务不可用时保留原文。仅展示编号有效且引文为原文子串的模型条目，仍需人工核查语义。留空即纯检索。
+**使用自己的数据**
 
-## Design and verification
+1. 导入带文字层的 PDF、UTF-8 Markdown 或 TXT（单文件最多 32 MiB）。输入问题，选择全部或单篇。点击结果可回到 PDF 物理页。扫描件需先 OCR。
+2. 可选展开「模型与检索来源」，填写已在本机运行的 Ollama 模型名。模型需要支持 JSON 输出。可先运行 ollama list 查看名称，再用「生成研究报告」。不填写模型时，系统仅输出检索到的证据、元数据及计算结果。「仅检索」跳过模型及外部查询。
+3. 可选勾选 Crossref。仅将原问题发送给 Crossref，返回最多五条候选记录。外部标题与 DOI 只用于来源审计，观点必须关联到本地原文。
+4. 可选在「实验筛选与来源审计」中导入 [示例指标](demo/runs.json)，以 accuracy 最大、latency_ms ≤ 20 为约束，基线填 base。文献 JSON 对应 [任务示例](demo/task.json) 中的 records 数组。权重输入示例为 {"target":{"x":[2]},"checkpoint":{"module.x":[2]}}，仅传张量形状。
+5. 点击生成。对照引文复查结论，检查审计冲突和工具调用记录。SQLite 文件保存在用户目录 .papermind/library.db。文档删除会移除原文件副本及其索引。
 
-SHA-256 deduplication and transactional SQLite writes. Page-local 800-character chunks carry 80 characters of preceding context. English terms and Chinese bigrams are cached per chunk. BM25 scans the scoped corpus per query, suitable for small personal libraries. PDF text order depends on extraction; a keyword match alone does not establish relevance.
+## Agent 协作与边界
 
-    python search.py demo 终点误差
-    python evaluate.py
+```mermaid
+flowchart TD
+  Q[Question] --> P[Planner]
+  P --> S[BM25 + reciprocal rank fusion]
+  S --> R[Reader]
+  S --> A[DOI audit]
+  R --> G[Exact quote check]
+  G --> W[Writer]
+  W --> V[Reviewer]
+  V -->|One revision| W
+  V -->|Approved claims| M[Report]
+  A --> M
+  E[RunLedger MCP + WeightLens] --> M
+  S -->|Offline fallback| M
+```
+
+- Planner 最多补充三条查询，检索保留原问题。各路结果按倒数排名融合，最多提供八段原文。片段按文件、物理页、段落和偏移去重。
+- Reader 选择证据。Writer 只能使用通过逐字校验的引文与来源编号。Reviewer 接受或拒绝观点，全部拒绝时允许一次改写。四个角色分别调用同一个本地模型，使用独立指令和上下文。编排顺序由 Python 固定，工具参数来自用户设置。
+- 无命中时不生成观点。Ollama 不可用或返回异常时回退到本地原文。引文匹配只能证明原文存在，语义支持仍需复核。Crossref 失败重试一次，随后继续本地流程。
+- SQLite 缓存分段词频，每次查询扫描选定语料，适合个人论文库。OCR、跨会话对话记忆和大规模向量索引不在当前版本范围内。
+
+## CLI 与评测
+
+    python research.py demo/task.json demo reports/run-01 --contract demo/contract.json
+    python integrations/tracecheck.py demo/contract.json reports/run-01/trace.jsonl
+
+输出目录必须是新路径。CLI 读取指定目录顶层文档，生成 report.md、result.json 和 trace.jsonl。复制任务 JSON，添加 model 字段可开启本机模型。online 默认为 false。示例合同针对离线任务，改变查询、角色或工具后请提供对应的预期步骤。流程偏离合同返回退出码 1。轨迹包含查询与参数，分享前检查内容。
+
     python -m pip install reportlab
     python -m unittest -v
+    python evaluate.py
+    python search.py demo 终点误差
 
-Five small retrieval smoke cases and integration checks for page provenance, deduplication, scope, deletion and citation filtering. No model or cloud account required for tests.
+自动化测试覆盖 HTTP、PDF 页码、作用域、模型异常、拒绝与重写、引文过滤、远程重试、MCP 子进程和轨迹检查。模型测试使用固定响应，不代表真实模型的生成质量。五个检索样例用于回归检查。详见 [集成来源](SOURCES.md)。
