@@ -33,7 +33,7 @@ async def task(client, data):
                 raise RuntimeError(str(result.get("error") or result.get("detail") or state["status"]))
             if data["model"] and not result.get("claims"):
                 raise RuntimeError("No reviewed claim")
-            return dict(ticket=ticket["ticket"], submit_ms=1000 * (submitted - start),
+            return dict(consumer=state.get("consumer"), ticket=ticket["ticket"], submit_ms=1000 * (submitted - start),
                         queue_ms=state["queue_ms"], work_ms=state["work_ms"],
                         total_ms=1000 * (perf_counter() - start))
         await asyncio.sleep(.05)
@@ -60,6 +60,7 @@ async def bench(client, data, concurrency, count):
                   elapsed_s=round(elapsed, 3), completed_per_s=round(len(ok) / elapsed, 3))
     for field in ("submit_ms", "queue_ms", "work_ms", "total_ms"):
         result[field] = distribution([row[field] for row in ok])
+    result["consumers"] = sorted({row["consumer"] for row in ok if row["consumer"]})
     result["errors"] = [r["error"] for r in rows if "error" in r]
     print(json.dumps(result), flush=True)
     return result

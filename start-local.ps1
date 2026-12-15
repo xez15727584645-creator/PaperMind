@@ -1,4 +1,12 @@
-param([switch]$SmallModel, [switch]$Queued)
+param(
+    [switch]$SmallModel,
+    [switch]$Queued,
+    [ValidateRange(1,16)][int]$Workers = 4,
+    [ValidateRange(0,16)][int]$Slots = 0
+)
+if (!$Queued) { $Workers = 1 }
+if (!$Slots) { $Slots = [Math]::Min($Workers, 4) }
+$contextSize = 8192 * $Slots
 $ErrorActionPreference = "Stop"
 Set-Location -LiteralPath $PSScriptRoot
 $python = Join-Path $PSScriptRoot ".venv/Scripts/python.exe"
@@ -34,8 +42,9 @@ if (!(Test-Path $binary)) {
     }
     Expand-Archive -LiteralPath reports/engine.zip -DestinationPath reports/engine -Force
 }
-$process = Start-Process -FilePath $binary -ArgumentList "-m reports/models/$modelName --alias $modelName --host 127.0.0.1 --port 18765 -c 8192 -t 4 -np 1" -WindowStyle Hidden -PassThru
+$process = Start-Process -FilePath $binary -ArgumentList "-m reports/models/$modelName --alias $modelName --host 127.0.0.1 --port 18765 -c $contextSize -t 4 -np $Slots -cb" -WindowStyle Hidden -PassThru
 $previousModel = $env:PAPERMIND_MODEL
+$previousWorkers = $env:PAPERMIND_WORKERS
 try {
     $ready = $false
     for ($i = 0; $i -lt 60; $i++) {
@@ -48,9 +57,11 @@ try {
     if (!$ready) { throw "Model startup timed out" }
     Write-Host "http://127.0.0.1:8765 - select local-gguf and rerank"
     $env:PAPERMIND_MODEL = $modelName
+    $env:PAPERMIND_WORKERS = "$Workers"
     if ($Queued) { & $python local_queue.py } else { & $python app.py }
     if ($LASTEXITCODE) { throw "PaperMind could not start" }
 } finally {
     $env:PAPERMIND_MODEL = $previousModel
+    $env:PAPERMIND_WORKERS = $previousWorkers
     if (!$process.HasExited) { $process.Kill() }
 }

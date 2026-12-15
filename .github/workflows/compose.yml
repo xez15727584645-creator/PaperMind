@@ -14,6 +14,7 @@ jobs:
       - run: python3 smoke_service.py
       - run: docker compose exec -T api python check_queue.py
       - run: docker compose exec -T api python loadtest.py --concurrency 1 4 --count 8 --output /tmp/check.json
+      - run: docker compose exec -T api python -c "import json; assert len(json.load(open('/tmp/check.json'))['runs'][-1]['consumers']) >= 2"
       - if: failure()
         run: docker compose logs --tail 80
       - if: always()

@@ -5,7 +5,6 @@ import subprocess
 import sys
 import time
 
-import uvicorn
 import redis
 
 
@@ -43,11 +42,9 @@ def main():
         else:
             raise TimeoutError("Redis startup failed")
         client.close()
-        processes.append(subprocess.Popen([sys.executable, "jobs.py"]))
-        time.sleep(2)
-        if processes[-1].poll() is not None:
-            raise RuntimeError("Worker failed to start")
-        uvicorn.run("service:api", host="127.0.0.1", port=8765)
+        # Import after setting the portable Redis URL.
+        from worker_pool import run_pool
+        run_pool([sys.executable, "-m", "uvicorn", "service:api", "--host", "127.0.0.1", "--port", "8765"])
     finally:
         for child in reversed(processes):
             if child.poll() is None:

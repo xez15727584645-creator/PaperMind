@@ -1,7 +1,7 @@
 services:
   model:
     image: ghcr.io/ggml-org/llama.cpp:server
-    command: ["-m", "/models/q3.gguf", "--alias", "q3.gguf", "--host", "0.0.0.0", "--port", "18765", "-c", "8192", "-np", "1"]
+    command: ["-m", "/models/q3.gguf", "--alias", "q3.gguf", "--host", "0.0.0.0", "--port", "18765", "-c", "${PAPERMIND_CONTEXT:-32768}", "-np", "${PAPERMIND_SLOTS:-4}", "-cb"]
     volumes:
       - ./reports/models:/models:ro
   worker:

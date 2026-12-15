@@ -6,6 +6,12 @@
 
 **Local-first research assistant** with a resumable four-role LangGraph workflow, citation checks, a stdio MCP experiment service and replayable trace assertions.
 
+## 多 Worker 与共享推理服务
+
+Windows 启动 `.\start-local.ps1 -Queued -Workers 4 -Slots 4`。四个独立 Worker 从 Redis Streams 消费任务，共享一份 Qwen3 权重。支持分槽心跳、异常重启、缩容接管和同一报告的恢复互斥。
+
+RTX 3060 本地固定问题、8 并发对照：完成吞吐量 0.660 → 1.761 份/秒，排队 P95 10.86 → 2.31 秒，端到端 P95 12.42 → 4.68 秒。[完整对照、限制和复现步骤](docs/PARALLEL.md)
+
 ## FastAPI · Redis Streams · Docker
 
 Windows 使用 `.\start-local.ps1 -Queued`，Docker 使用 `docker compose up -d --build --wait`。默认容器栈支持离线检索和报告，Qwen 推理可另启模型服务。工作台会自动轮询任务，保留暂停与恢复流程。

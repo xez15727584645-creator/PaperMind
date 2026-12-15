@@ -54,6 +54,21 @@ os._exit(72)
             assert len(store.history(task)["jobs"]) == 1
             assert worker.hget(jobs.job_key(tickets[0][0]), "status") == "paused"
             assert worker.ttl(jobs.job_key(tickets[0][0])) > 0
+            # An active slot cannot lose a message, even if it has been busy for a long time.
+            extra, status = await jobs.submit(client, "research", task)
+            assert status == "accepted"
+            with jobs.slot_lock(path, 3) as lock:
+                message = jobs.receive(worker, consumer=jobs.consumer_name(3))
+                assert message[1]["job"] == extra
+                jobs.recover_retired(worker, path, 3)
+                assert worker.xpending_range(stream, jobs.GROUP, "-", "+", 1)[0]["consumer"] == "worker-3"
+            lock.close()
+            jobs.recover_retired(worker, path, 3)
+            recovered = jobs.receive(worker)
+            assert recovered[0] == message[0]
+            jobs.process(worker, store, recovered)
+            assert worker.xpending(stream, jobs.GROUP)["pending"] == 0
+            print("PASS active ownership and retired worker recovery")
             print("PASS concurrent dedup, conflict, capacity, pre-ACK crash recovery, TTL")
     finally:
         for key in worker.scan_iter(match=stream + "*"):

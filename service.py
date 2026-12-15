@@ -13,7 +13,7 @@ from redis.exceptions import RedisError
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from app import DB, LIMIT, ROOT, Library, ask
-from jobs import HEARTBEAT, STREAM, URL, job_key, submit
+from jobs import HEARTBEAT, STREAM, URL, WORKERS, job_key, submit
 from research import Workflow
 from sessions import Sessions
 from workflow_graph import initial
@@ -78,8 +78,11 @@ def index():
 @api.get("/health")
 async def health(request: Request):
     client = request.app.state.redis
-    state = await client.get(HEARTBEAT)
-    return JSONResponse(dict(worker=state, outstanding=await client.xlen(STREAM)), 200 if state else 503)
+    slots = await client.mget([f"{HEARTBEAT}:{i}" for i in range(WORKERS)])
+    live = sum(bool(s) for s in slots)
+    state = "busy" if "busy" in slots else "idle" if live else None
+    return JSONResponse(dict(worker=state, workers=live, configured=WORKERS, slots=slots,
+                             outstanding=await client.xlen(STREAM)), 200 if live else 503)
 
 
 @api.get("/docs")
@@ -159,7 +162,7 @@ async def status(request: Request, ticket: str):
     row = await request.app.state.redis.hgetall(job_key(ticket))
     if not row:
         raise HTTPException(404, "Task expired or unknown")
-    output = dict(ticket=ticket, status=row["status"])
+    output = dict(ticket=ticket, status=row["status"], consumer=row.get("consumer"))
     if "result" in row:
         output.update(result=json.loads(row["result"]),
                       queue_ms=1000 * (float(row["started"]) - float(row["queued"])),

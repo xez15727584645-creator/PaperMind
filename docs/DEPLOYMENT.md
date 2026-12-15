@@ -26,9 +26,9 @@ Docker Compose 基础模式（关键词检索、原文报告、队列和任务�
 1. POST /add/notes.md，body 为文件原始字节。POST /research 提交 JSON，例如 {"query":"FDE","project":"demo"}。返回 HTTP 202 和 ticket、poll。POST /resume 接收原报告 id、project、scope，使用相同的异步协议。
 2. 按 poll 路径 GET /jobs/{ticket}。状态从 queued、running 进入 done、paused 或 failed。最终 result.job 为持久化报告编号，区别于临时 ticket。短答无持久化报告。网页自动轮询。提交同一请求时可复用随机 Idempotency-Key，键相同但输入不同返回 409。
 3. Redis Lua 将去重、容量检查及入队原子化。默认最多 256 个未确认任务，满时返回 429。最终响应和幂等键保留 3600 秒，可通过 PAPERMIND_QUEUE_LIMIT 和 PAPERMIND_RESULT_TTL 调整。删除 SQLite 报告不会提前清除 Redis 响应缓存。
-4. 每个库运行一个 Worker。进程中止后重启会先消费未确认消息。报告任务按 dispatch ID 复用已有检查点。处理结果、XACK、XDEL 使用同一 Redis 事务。属于至少一次投递，中断节点或短答可能重放。长任务会产生队头阻塞。/health 中的 busy 标记有过期时间，不能代替进程监控。
+4. 每个库运行一个进程池，默认 4 个独立 Worker。[并行配置与复测](PARALLEL.md)。进程中止后重启会先消费未确认消息。报告任务按 dispatch ID 复用已有检查点。处理结果、XACK、XDEL 使用同一 Redis 事务。属于至少一次投递，中断节点或短答可能重放。长任务会产生队头阻塞。/health 中的 busy 标记有过期时间，不能代替进程监控。
 
-## 实测
+## 历史单 Worker 基线
 
 Windows、RTX 3060、单 API 进程、单 Worker、Redis 8.12.2（AOF）、回环 HTTP。预热一次后，闭环客户端每个并发槽等待完成再发送下一次请求，50 ms 轮询。固定输入 demo/notes.md 四段文本及同一 FDE 问题，关闭记忆。两组均包含 SQLite 检查点和 BM25；真实模型组使用 Qwen3-4B Q4_K_M、llama.cpp CUDA 单槽，要求返回经审核的非空观点。相同提示可能受模型前缀缓存影响。此为小样本本地测量，不能外推到长 PDF、不同问题或 Docker 环境。
 

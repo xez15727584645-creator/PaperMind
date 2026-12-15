@@ -3,6 +3,7 @@ x-backend: &backend
   image: papermind:local
   restart: unless-stopped
   environment:
+    PAPERMIND_WORKERS: ${PAPERMIND_WORKERS:-4}
     PAPERMIND_REDIS: redis://redis:6379/0
     PAPERMIND_LLAMA_URL: ${PAPERMIND_LLAMA_URL:-http://host.docker.internal:18765}
     PAPERMIND_OLLAMA_URL: ${PAPERMIND_OLLAMA_URL:-http://host.docker.internal:11434}
@@ -39,7 +40,7 @@ services:
       retries: 20
   worker:
     <<: *backend
-    command: ["python", "jobs.py"]
+    command: ["python", "worker_pool.py"]
 
 volumes:
   library:

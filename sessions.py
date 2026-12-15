@@ -1,5 +1,6 @@
 """Local project memory and resumable LangGraph reports."""
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
+import hashlib
 import json
 import sqlite3
 from uuid import uuid4
@@ -35,12 +36,28 @@ class Sessions:
         lock = sqlite3.connect(path, timeout=0)
         try:
             try:
-                lock.execute("BEGIN IMMEDIATE")
+                lock.execute("BEGIN EXCLUSIVE")
             except sqlite3.OperationalError as exc:
                 raise ValueError("另一个研究任务正在运行，请稍后重试。") from exc
             yield
         finally:
             lock.close()
+
+    @contextmanager
+    def execution(self, job):
+        # Shared read transactions coexist; maintenance takes the exclusive lock.
+        with closing(sqlite3.connect(str(self.library.path) + ".lock.db", timeout=0)) as gate:
+            try:
+                gate.execute("BEGIN")
+                gate.execute("SELECT count(*) FROM sqlite_master").fetchone()
+            except sqlite3.OperationalError as exc:
+                raise ValueError("文献库正在维护，请稍后重试。") from exc
+            # A bounded set of stripes serializes identical report IDs across processes.
+            stripe = hashlib.sha256(job.encode()).hexdigest()[:2]
+            path = str(self.library.path) + ".report-" + stripe + ".db"
+            with closing(sqlite3.connect(path, timeout=180)) as lock:
+                lock.execute("BEGIN IMMEDIATE")
+                yield
 
     @staticmethod
     def namespace(data):
@@ -81,7 +98,8 @@ class Sessions:
         return self.history(data)
 
     def start(self, data, dispatch_id=None):
-        with self.exclusive():
+        job = dispatch_id or uuid4().hex
+        with self.execution(job):
             project, scope = self.namespace(data)
             if dispatch_id:
                 with self.library.connect() as db:
@@ -103,7 +121,6 @@ class Sessions:
                 saved = self.history(data)
                 memory = [s for s in [saved["note"], *saved["memory"]] if s]
             state = initial(data, memory)
-            job = dispatch_id or uuid4().hex
             with self.library.connect() as db:
                 db.execute("""INSERT INTO reports(id,project,scope,question,initial,status,detail)
                             VALUES(?,?,?,?,?,'pending','')""",
@@ -119,7 +136,7 @@ class Sessions:
         return json.loads(row[0]) if row[0] else None
 
     def resume(self, data):
-        with self.exclusive():
+        with self.execution(data["id"]):
             return self._advance(data["id"], self.lookup(data), False)
 
     def _advance(self, job, seed, pause):
