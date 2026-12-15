@@ -4,7 +4,7 @@ import os
 import tempfile
 from research import Workflow
 from sessions import Sessions
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 import json
 import re
 import sqlite3
@@ -46,7 +46,11 @@ class Library:
     def __init__(self, path):
         self.path = path
         path.parent.mkdir(parents=True, exist_ok=True)
-        with self.connect() as db:
+        # Switching a fresh database to WAL needs an exclusive lock. Serialize
+        # that transition before API/worker connections enter the checkpoint path.
+        with closing(sqlite3.connect(str(path) + ".init.db", timeout=15)) as startup, self.connect() as db:
+            startup.execute("BEGIN EXCLUSIVE")
+            db.execute("PRAGMA journal_mode=WAL").fetchone()
             db.executescript("""
             CREATE TABLE IF NOT EXISTS docs(id TEXT PRIMARY KEY, name TEXT, body BLOB);
             CREATE TABLE IF NOT EXISTS chunks(

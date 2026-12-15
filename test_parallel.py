@@ -50,6 +50,20 @@ class ParallelTests(unittest.TestCase):
         self.assertTrue(all(r["status"] == "done" and r["claims"] for r in results))
         self.assertEqual(len(sessions.history({})["memory"]), 1)
 
+    def test_simultaneous_cold_start(self):
+        path = self.lib.path.parent / "cold.db"
+        barrier = Barrier(4, timeout=10)
+
+        def open_and_run(i):
+            barrier.wait()
+            library = Library(path)
+            with library.connect() as db:
+                self.assertEqual(db.execute("PRAGMA journal_mode").fetchone()[0], "wal")
+            return Sessions(library).start(dict(query="empty", project=str(i)))["status"]
+
+        with ThreadPoolExecutor(4) as pool:
+            self.assertEqual(list(pool.map(open_and_run, range(4))), ["done"] * 4)
+
     def test_concurrent_distinct_projects(self):
         def run(i):
             data = dict(query="Evidence", project=str(i))
