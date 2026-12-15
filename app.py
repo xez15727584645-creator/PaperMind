@@ -99,7 +99,7 @@ def ask(query, hits, model):
               '仅返回 JSON {"items":[{"answer":"回答","source":1,"quote":"原文"}]}，'
               "编号从1开始，证据不足返回空数组。" + json.dumps([query, evidence], ensure_ascii=False))
     body = json.dumps(dict(model=model, prompt=prompt, format="json", stream=False)).encode()
-    req = urllib.request.Request("http://127.0.0.1:11434/api/generate", body,
+    req = urllib.request.Request(os.getenv("PAPERMIND_OLLAMA_URL", "http://127.0.0.1:11434") + "/api/generate", body,
                                  {"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=90) as response:
         result = json.loads(json.load(response)["response"])

@@ -1,4 +1,4 @@
-param([switch]$SmallModel)
+param([switch]$SmallModel, [switch]$Queued)
 $ErrorActionPreference = "Stop"
 Set-Location -LiteralPath $PSScriptRoot
 $python = Join-Path $PSScriptRoot ".venv/Scripts/python.exe"
@@ -13,6 +13,10 @@ if (!(Test-Path $python)) {
 }
 & $python -m pip install -r requirements-neural.txt --disable-pip-version-check
 if ($LASTEXITCODE) { throw "Dependency installation failed" }
+if ($Queued) {
+    & $python -m pip install -r requirements-service.txt --disable-pip-version-check
+    if ($LASTEXITCODE) { throw "Service dependency installation failed" }
+}
 $modelName = if ($SmallModel) { "qwen.gguf" } else { "q3.gguf" }
 $downloadFlag = if ($SmallModel) { "--qwen" } else { "--qwen3" }
 & $python fetch_models.py $downloadFlag
@@ -44,7 +48,7 @@ try {
     if (!$ready) { throw "Model startup timed out" }
     Write-Host "http://127.0.0.1:8765 - select local-gguf and rerank"
     $env:PAPERMIND_MODEL = $modelName
-    & $python app.py
+    if ($Queued) { & $python local_queue.py } else { & $python app.py }
     if ($LASTEXITCODE) { throw "PaperMind could not start" }
 } finally {
     $env:PAPERMIND_MODEL = $previousModel

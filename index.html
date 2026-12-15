@@ -63,7 +63,7 @@ function reset(){
 }
 async function api(path,body){
   const res=await fetch(path,body?{method:'POST',body}:{}), data=await res.json()
-  if(!res.ok) throw Error(data.error)
+  if(!res.ok)throw Error(data.error||data.detail||res.statusText)
   return data
 }
 async function refresh(){
@@ -207,6 +207,19 @@ async function run(demo,search,short=false,resume=null){
   let r
   try{
     r=await api(path,JSON.stringify(data))
+    if(r.ticket){
+      const poll=r.poll
+      while(request===version){
+        const state=await api(poll)
+        if(state.result){
+          if(state.result.error)throw Error(state.result.error)
+          r=state.result
+          break
+        }
+        el('status').textContent=state.status==='queued'?'已排队，等待工作进程…':'正在执行研究任务…'
+        await new Promise(resolve=>setTimeout(resolve,350))
+      }
+    }
   }finally{
     if((path==='/research'||path==='/resume')&&request===version)await loadHistory()
   }

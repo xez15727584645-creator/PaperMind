@@ -1,0 +1,20 @@
+name: compose-integration
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose -f compose.yaml -f compose.model.yaml config --quiet
+      - run: docker compose build api
+      - run: docker compose up -d --no-build --wait --wait-timeout 100
+      - run: python3 smoke_service.py
+      - run: docker compose exec -T api python check_queue.py
+      - run: docker compose exec -T api python loadtest.py --concurrency 1 4 --count 8 --output /tmp/check.json
+      - if: failure()
+        run: docker compose logs --tail 80
+      - if: always()
+        run: docker compose down

@@ -1,0 +1,12 @@
+services:
+  model:
+    image: ghcr.io/ggml-org/llama.cpp:server
+    command: ["-m", "/models/q3.gguf", "--alias", "q3.gguf", "--host", "0.0.0.0", "--port", "18765", "-c", "8192", "-np", "1"]
+    volumes:
+      - ./reports/models:/models:ro
+  worker:
+    environment:
+      PAPERMIND_LLAMA_URL: http://model:18765
+    depends_on:
+      model:
+        condition: service_started

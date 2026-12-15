@@ -80,9 +80,21 @@ class Sessions:
                 db.execute("INSERT OR REPLACE INTO preferences VALUES(?,?,?)", (*namespace, note))
         return self.history(data)
 
-    def start(self, data):
+    def start(self, data, dispatch_id=None):
         with self.exclusive():
             project, scope = self.namespace(data)
+            if dispatch_id:
+                with self.library.connect() as db:
+                    existing = db.execute("SELECT status FROM reports WHERE id=?", (dispatch_id,)).fetchone()
+                if existing:
+                    seed = self.lookup(dict(data, id=dispatch_id))
+                    if existing[0] in ("paused", "done", "failed"):
+                        with SqliteSaver.from_conn_string(str(self.library.path)) as saver:
+                            graph = build(Workflow(self.library, self.llm), saver)
+                            snapshot = graph.get_state({"configurable": {"thread_id": dispatch_id}})
+                            return dict((snapshot.values or seed)["output"], job=dispatch_id,
+                                        status=existing[0], next_steps=list(snapshot.next))
+                    return self._advance(dispatch_id, seed, data.get("pause") is True)
             with self.library.connect() as db:
                 if scope and not db.execute("SELECT 1 FROM docs WHERE id=?", (scope,)).fetchone():
                     raise ValueError("原文已移除，此范围仅供查看历史任务。")
@@ -91,7 +103,7 @@ class Sessions:
                 saved = self.history(data)
                 memory = [s for s in [saved["note"], *saved["memory"]] if s]
             state = initial(data, memory)
-            job = uuid4().hex
+            job = dispatch_id or uuid4().hex
             with self.library.connect() as db:
                 db.execute("""INSERT INTO reports(id,project,scope,question,initial,status,detail)
                             VALUES(?,?,?,?,?,'pending','')""",

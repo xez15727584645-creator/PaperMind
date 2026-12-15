@@ -1,0 +1,14 @@
+**
+!*.py
+!requirements*.txt
+!index.html
+!integrations/
+!integrations/**
+!demo/
+!demo/**
+**/__pycache__/
+**/*.pyc
+**/*.db*
+**/*.pdf
+**/.env
+**/*.gguf

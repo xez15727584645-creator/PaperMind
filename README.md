@@ -6,6 +6,12 @@
 
 **Local-first research assistant** with a resumable four-role LangGraph workflow, citation checks, a stdio MCP experiment service and replayable trace assertions.
 
+## FastAPI · Redis Streams · Docker
+
+Windows 使用 `.\start-local.ps1 -Queued`，Docker 使用 `docker compose up -d --build --wait`。默认容器栈支持离线检索和报告，Qwen 推理可另启模型服务。工作台会自动轮询任务，保留暂停与恢复流程。
+
+[部署、API 示例与并发压测](docs/DEPLOYMENT.md) · [Compose 集成测试](https://github.com/xez15727584645-creator/PaperMind/actions/workflows/compose.yml)
+
 ## LangGraph 动态编排、长期记忆与断点恢复
 
 [使用说明、流程图与故障恢复测试](docs/SESSIONS.md)
