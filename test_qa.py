@@ -64,10 +64,26 @@ class QARegression(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             library = Library(Path(folder) / "test.db")
             library.add("capital.md", b"Paris is in France.")
-            task = dict(short_qa=True, query="France", model="local-gguf")
+            task = dict(short_qa=True, query="France", model="local-gguf", strict_qa=False)
             generator.return_value = dict(source=1, answer="Paris")
             result = Workflow(library).run(task)
             self.assertEqual(result["claims"][0]["claim"], "Paris")
             self.assertEqual([e["tool"] for e in result["trace"]], ["retrieve", "audit", "extract"])
             generator.return_value = dict(source=1, answer="London")
             self.assertFalse(Workflow(library).run(task)["claims"])
+
+    @patch.dict("os.environ", {"PAPERMIND_MODEL": "q3.gguf"})
+    @patch("short_qa.generate")
+    def test_qwen3_default_checks_english_support(self, generator):
+        with tempfile.TemporaryDirectory() as folder:
+            library = Library(Path(folder) / "test.db")
+            library.add("capital.md", b"Paris is the capital of France.")
+            task = dict(short_qa=True, query="What is the capital of France?", model="local-gguf")
+            for approved in (True, False):
+                with self.subTest(approved=approved):
+                    generator.side_effect = [dict(source=1, answer="Paris"), dict(supported=approved)]
+                    result = Workflow(library).run(task)
+                    self.assertEqual(bool(result["warnings"]), not approved)
+                    self.assertEqual(result["trace"][-1]["status"], "ok")
+                    self.assertEqual(result["trace"][-1]["tool"], "support")
+                    self.assertEqual([c["claim"] for c in result["claims"]], ["Paris"] if approved else [])
