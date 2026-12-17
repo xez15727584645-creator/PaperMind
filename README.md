@@ -1,10 +1,10 @@
-# PaperMind Research Agent
+# PaperMind 本地科研助手
 
-[![research checks](https://github.com/xez15727584645-creator/PaperMind/actions/workflows/check.yml/badge.svg)](https://github.com/xez15727584645-creator/PaperMind/actions/workflows/check.yml)
+[![科研流程测试](https://github.com/xez15727584645-creator/PaperMind/actions/workflows/check.yml/badge.svg)](https://github.com/xez15727584645-creator/PaperMind/actions/workflows/check.yml)
 
 从本地论文查找证据，检查跨来源记录，按预算对比模型实验，生成可追溯的 Markdown 报告。支持中文和英文，在浏览器或命令行运行。
 
-**Local-first research assistant** with a resumable four-role LangGraph workflow, citation checks, a stdio MCP experiment service and replayable trace assertions.
+基于 LangGraph 的四个角色协作完成检索、引文核验和报告撰写。任务可从断点恢复，实验工具通过标准输入输出接入 MCP，调用轨迹可回放核查。
 
 ## 多 Worker 与共享推理服务
 
@@ -81,18 +81,18 @@ Windows 使用 `.\start-local.ps1 -Queued`，Docker 使用 `docker compose up -d
 
 ```mermaid
 flowchart TD
-  Q[Question] --> P[Planner]
-  P --> S[BM25 + MiniLM + RRF + optional reranking]
-  S --> R[Reader]
-  S --> A[DOI audit]
-  R --> G[Exact quote check]
-  G --> W[Writer]
-  W --> V[Reviewer]
-  V -->|One revision| W
-  V -->|Approved claims| M[Report]
+  Q[研究问题] --> P[规划]
+  P --> S[BM25 + MiniLM + RRF + 可选重排]
+  S --> R[阅读]
+  S --> A[DOI 核查]
+  R --> G[逐字核对引文]
+  G --> W[撰写]
+  W --> V[审阅]
+  V -->|改写一次| W
+  V -->|通过审阅| M[研究报告]
   A --> M
   E[RunLedger MCP + WeightLens] --> M
-  S -->|Offline fallback| M
+  S -->|离线回退| M
 ```
 
 - Planner 最多补充三条查询，检索保留原问题。各路结果按倒数排名融合，最多提供八段原文。片段按文件、物理页、段落和偏移去重。
